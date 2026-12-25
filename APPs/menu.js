@@ -31,7 +31,7 @@
     });
   }
 
-  fetch('/menu.html', { cache: 'no-cache' })   // siempre pide la versión más nueva
+  fetch('menu.html', { cache: 'no-cache' })   // siempre pide la versión más nueva
     .then(function (r) { return r.text(); })
     .then(function (html) {
       nav.innerHTML = html;
