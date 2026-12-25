@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="servicios.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html, body { margin:0; padding:0; background:#fff; }
+html { scroll-behavior:smooth; }
+.comp-wrap { max-width:1240px; margin:0 auto; padding:20px 16px 40px; box-sizing:border-box; }
+.aprende { overflow-wrap:anywhere; font-family:Arial, Helvetica, sans-serif; color:#363636; max-width:var(--main-w, 1100px); margin:0 auto; padding:10px 24px 40px; box-sizing:border-box; }
+.aprende a { color:#1F6B4F; }
+
+
+/* Banner de componentes químicos */
+.ap-comp { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin:-12px 0 30px; padding:20px 26px; border-radius:22px; color:#fff;
+  background:linear-gradient(115deg,#1F6B4F 0%,#2A8A80 55%,#5A8F29 100%); box-shadow:0 8px 24px rgba(31,107,79,.25); text-decoration:none; }
+.ap-comp-img { width:170px; flex-shrink:0; background:#fff; border-radius:16px; padding:6px; box-shadow:0 6px 18px rgba(0,0,0,.2);
+  transform:rotate(-2deg); transition:transform .2s; }
+.ap-comp-img img { display:block; width:100%; height:auto; border-radius:11px; }
+.ap-comp:hover .ap-comp-img { transform:rotate(0deg) scale(1.03); }
+.ap-comp-txt { flex:1 1 320px; }
+.ap-comp-t { font-size:22px; font-weight:700;margin:0 0 10px; color:#fff; }
+.ap-comp-t span { color:#FFE27A; }
+.ap-comp-s { font-size:15px; margin:0 0 0px; color:#fff; }
+.ap-comp-tags { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.ap-comp-tags span { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:4px 12px; font-size:13.5px; color:#fff; }
+.ap-comp-btn { flex-shrink:0; background:#fff; color:#1F6B4F !important; font-weight:700; font-size:16px; padding:12px 26px; border-radius:999px;
+  text-decoration:none; box-shadow:0 4px 0 rgba(0,0,0,.15); transition:transform .15s; }
+.ap-comp:hover .ap-comp-btn { transform:translateY(-2px); }
+@media (max-width:768px) { .ap-comp { padding:18px; gap:16px; } .ap-comp-t { font-size:19px; } .ap-comp-img { width:140px; } }
+
+
+
+/* ===== Categorías + grilla ===== */
+.ap-cat { margin:0 0 34px; scroll-margin-top:90px; }
+.ap-cat-t { font-size:22px; font-weight:700; color:#1F6B4F; margin:0 0 14px; padding-bottom:6px; border-bottom:3px solid #5A8F29; }
+.ap-grid { display:grid; grid-template-columns:repeat(var(--cols, 3), minmax(0, 1fr)); gap:16px; }
+
+/* Cada caja: columna 1 = imagen + botón (define la altura), columna 2 = texto (se ajusta al ancho) */
+.ap-grid .ap-comp { margin:0; padding:14px 16px; gap:10px 16px; border-radius:16px; display:grid;
+  grid-template-columns:var(--img-w, 120px) minmax(0, 1fr); grid-template-rows:auto auto; align-items:start; }
+.ap-grid .ap-comp-img { grid-column:1; grid-row:1; width:100%; box-sizing:border-box; padding:4px; border-radius:12px; }
+.ap-grid .ap-comp-img img { border-radius:9px; }
+.ap-grid .ap-comp-btn { grid-column:1; grid-row:2; width:100%; box-sizing:border-box; text-align:center; padding:7px 8px; font-size:12.5px; line-height:1.25; }
+/* El texto no aumenta la altura de la caja: ocupa la altura de la columna 1 y, si sobra texto, hace scroll */
+.ap-grid .ap-comp-txt { grid-column:2; grid-row:1 / span 2; align-self:stretch; contain:size; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.5) transparent; }
+.ap-grid .ap-comp-t { font-size:15.5px; line-height:1.3; margin:0 0 6px; }
+.ap-grid .ap-comp-s { font-size:12.5px; line-height:1.4; margin:0 0 8px; }
+.ap-grid .ap-comp-tags { gap:5px; }
+.ap-grid .ap-comp-tags span { font-size:11px; padding:2px 9px; }
+
+/* Dibujos de las cajas (los <symbol> están al final de la página) */
+.ap-comp-img svg { display:block; width:100%; height:auto; border-radius:9px; background:var(--t); }
+.sk, .sm, .sa, .sg, .sr, .sb, .sw { fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.sk { stroke:var(--k); } .sm { stroke:var(--m); } .sa { stroke:#F0A02B; } .sg { stroke:#2E9E5B; } .sr { stroke:#DC4B4B; } .sb { stroke:#3B82D6; } .sw { stroke:#fff; }
+.s1 { stroke-width:1.2; } .s2 { stroke-width:2; } .s3 { stroke-width:3; } .s4 { stroke-width:4; } .s6 { stroke-width:6; }
+.k { fill:var(--k); } .m { fill:var(--m); } .t { fill:var(--t); } .w { fill:#fff; }
+.a { fill:#F0A02B; } .g { fill:#2E9E5B; } .r { fill:#DC4B4B; } .rt { fill:#C23636; } .b { fill:#3B82D6; } .n { fill:#C9D1DA; } .n2 { fill:#8793A1; } .gr { fill:#5F6B78; }
+.ink { fill:#16191D; } .sky { fill:#CFE8F7; } .lcd { fill:#D5EBC8; } .kd { fill:#1E3320; } .skin { fill:#EFC19B; } .pink { fill:#F3BABA; } .glass { fill:rgba(255,255,255,.88); }
+symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
+
+/* Colores por categoría: k = oscuro, m = medio, t = fondo del dibujo, --g = fondo de la caja */
+#laboratorio     { --k:#1F6B4F; --m:#2A8A80; --t:#E3EFE9; --g:linear-gradient(115deg,#1F6B4F 0%,#227A70 55%,#47751F 100%); }
+#reportes        { --k:#2A3A8F; --m:#5468D4; --t:#E6EAFA; --g:linear-gradient(115deg,#391a81 0%,#343ec5 55%,#296f8f 100%); }
+#administrativas { --k:#6B1B78; --m:#A94BB8; --t:#F5E6F7; --g:linear-gradient(115deg,#5B1470 0%,#8E2A9E 55%,#A8285E 100%); }
+#operaciones     { --k:#8A3D0A; --m:#C9702E; --t:#FBEBDD; --g:linear-gradient(115deg,#7D3206 0%,#A94A10 55%,#8A5A0C 100%); }
+#comercial       { --k:#8F1730; --m:#CC5468; --t:#FBE6E9; --g:linear-gradient(115deg,#8A0F2B 0%,#B92B3F 55%,#B3471C 100%); }
+#calidad         { --k:#0C5468; --m:#2A8FAE; --t:#DFF0F5; --g:linear-gradient(115deg,#0A4A5C 0%,#0F6F86 55%,#1B5FA0 100%); }
+#todos           { --k:#33404F; --m:#64788F; --t:#E8ECF1; --g:linear-gradient(115deg,#26303B 0%,#44546A 55%,#35667A 100%); }
+.ap-cat .ap-comp { background:var(--g); }
+.ap-cat .ap-comp-btn { color:var(--k) !important; }
+
+/* Barra de categorías: sin scroll horizontal, lo que no cabe pasa a la línea siguiente */
+.sv-nav-in { flex-wrap:wrap; overflow-x:visible; box-sizing:border-box; width:min(1148px, 100%); }
+.ap-cat { scroll-margin-top:calc(var(--alto-nav, 60px) + 8px); } /* el alto del menú ya lo suma menu.css */
+@media (max-width:600px) { .sv-nav { position:static; } } /* en celular no se queda fija: ocuparía mucha pantalla */
+
+/* --cols aplica en pantallas grandes; en las demás se reduce para que el texto quepa en la caja */
+@media (max-width:1750px) { .ap-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width:1500px) { .aprende { max-width:1240px; } }
+@media (max-width:1150px) { .ap-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:760px) { .ap-grid { grid-template-columns:1fr; } .aprende { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body class="sv tema-digital">
+
+<div id="nav-menu"></div>
+
+<header class='sv-hero' style="background-image:url('py.webp')"><div class='sv-hero-in'><span class='sv-eyebrow'> Innova | Cuestiona | Siempre podremos hacerlo mejor </span><h1>Apps & Utilidades</h1><p class='sv-lead'> Herramientas programadas para diferentes procesos de la organización. Mejora y simplifica tu vida: ¡Solicita las herramientas que necesitas!. Contacto: imple.software@labwr.com </p><ul class='sv-hero-tags'><li>Gestión documental</li><li>Quimiometría </li><li>Estadística</li><li>Gráficas</li> <li>Reportes</li> <li>Manipulación de imágenes</li>   </ul></div></header>
+
+<nav class='sv-nav' aria-label='En esta página'><div class='sv-nav-in'><span class='sv-nav-lbl'>Categorias</span>
+  <a href='#laboratorio'>Laboratorio</a>
+  <a href='#reportes'>Área de Reportes</a>
+  <a href='#administrativas'>Utilidades administrativas</a>
+  <a href='#operaciones'>Operaciones</a>
+  <a href='#comercial'>Comercial</a>
+  <a href='#calidad'>Calidad</a>
+  <a href='#todos'>Utilidades para todos (probablemente)</a>
+</div></nav>
+  
+<!-- cols = cajas por fila / main-w = ancho máximo del contenido (px, %, etc.) / img-w = ancho de la imagen y el botón (columna 1) -->
+<main class="aprende" style="--cols:4; --main-w:80%; --img-w:120px;">
+  
+
+
+
+<section class="ap-cat" id="laboratorio">
+  <h2 class="ap-cat-t">Laboratorio</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-gcms"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Espectros GC-MS <span>a Excel</span></p>
+        <p class="ap-comp-s">Convierte los espectros de masas del GC-MS a formato Excel.</p>
+        <div class="ap-comp-tags"><span>Masas</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Convertir espectros</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-no2"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">NO₂ por <span>segunda derivada</span></p>
+        <p class="ap-comp-s">Usa el espectro UV-Vis para determinar la concentración de NO₂.</p>
+        <div class="ap-comp-tags"><span>UV-Vis</span><span>Aire</span></div>
+      </div>
+      <span class="ap-comp-btn">Calcular NO₂</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-filtros"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Condiciones <span>de filtros</span></p>
+        <p class="ap-comp-s">Lee y crea los archivos de condiciones ambientales para material particulado.</p>
+        <div class="ap-comp-tags"><span>PM10</span><span>PM2.5</span><span>PST</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear condiciones</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-validacion"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Plan de <span>validación</span></p>
+        <p class="ap-comp-s">Diseña la validación o confirmación: experimentos y fechas exactas.</p>
+        <div class="ap-comp-tags"><span>Experimentos</span><span>Fechas</span></div>
+      </div>
+      <span class="ap-comp-btn">Diseñar plan</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ionico"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Balance <span>iónico</span></p>
+        <p class="ap-comp-s">Se calcula con el Excel de resultados descargado del tablero de Sampler.</p>
+        <div class="ap-comp-tags"><span>Sampler</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Hacer balance</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ftir"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Aceites y grasas <span>por FT‑IR</span></p>
+        <p class="ap-comp-s">Lee los archivos crudos del infrarrojo y determina la concentración.</p>
+        <div class="ap-comp-tags"><span>Hidrocarburos</span><span>FT-IR</span></div>
+      </div>
+      <span class="ap-comp-btn">Leer archivos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-metodos"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Guía rápida <span>de métodos</span></p>
+        <p class="ap-comp-s">Resumen de los métodos de análisis según la resolución de acreditación vigente.</p>
+        <div class="ap-comp-tags"><span>Consulta</span><span>Acreditación</span></div>
+      </div>
+      <span class="ap-comp-btn">Ver métodos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-recepcion"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Recepción <span>de muestras</span></p>
+        <p class="ap-comp-s">Crea los formatos de subcontratados según códigos, parámetros y laboratorio externo.</p>
+        <div class="ap-comp-tags"><span>Automático</span><span>Formatos</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear formatos</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="reportes">
+  <h2 class="ap-cat-t">Área de Reportes</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-agregarpdf"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Resultados <span>directo al PDF</span></p>
+        <p class="ap-comp-s">Agrega análisis al PDF del reporte y cambia su código si es necesario.</p>
+        <div class="ap-comp-tags"><span>PDF</span><span>Código</span></div>
+      </div>
+      <span class="ap-comp-btn">Agregar resultados</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-informepm"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Informes de <span>material particulado</span></p>
+        <p class="ap-comp-s">Los crea automáticamente e indica si hay anomalías en los pesos.</p>
+        <div class="ap-comp-tags"><span>Automático</span><span>Alertas</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear informes</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-anexos"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Anexos <span>masivos</span></p>
+        <p class="ap-comp-s">¿Los mismos anexos para un montón de informes? Únelos todos de una vez.</p>
+        <div class="ap-comp-tags"><span>Masivo</span><span>PDF</span></div>
+      </div>
+      <span class="ap-comp-btn">Unir anexos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-subcontratados"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">PDF externos <span>a un Excel</span></p>
+        <p class="ap-comp-s">Resume los análisis de los PDF de los subcontratados en un solo archivo.</p>
+        <div class="ap-comp-tags"><span>Subcontratados</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Resumir PDF</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-tipo2"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Informe <span>tipo II</span></p>
+        <p class="ap-comp-s">Se crea con el plan de muestreo, la cadena de custodia y los reportes de laboratorio.</p>
+        <div class="ap-comp-tags"><span>WR y externos</span><span>Automático</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear informe</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ocr"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Digitalizador de <span>documentos</span></p>
+        <p class="ap-comp-s">Reconoce imágenes para digitalizar textos impresos o escritos a mano.</p>
+        <div class="ap-comp-tags"><span>Manuscritos</span><span>Impresos</span></div>
+      </div>
+      <span class="ap-comp-btn">Digitalizar</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-normativa"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Gráficas de <span>comparación normativa</span></p>
+        <p class="ap-comp-s">Una por parámetro, a partir de la tabla de resultados y límites.</p>
+        <div class="ap-comp-tags"><span>Resultados</span><span>Límites</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear gráficas</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-coordenadas"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Conversor de <span>coordenadas</span></p>
+        <p class="ap-comp-s">Entre grados, minutos y segundos, decimales y planas.</p>
+        <div class="ap-comp-tags"><span>GMS</span><span>Decimales</span><span>Planas</span></div>
+      </div>
+      <span class="ap-comp-btn">Convertir</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="administrativas">
+  <h2 class="ap-cat-t">Utilidades administrativas</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-facturas"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Facturas <span>a Excel</span></p>
+        <p class="ap-comp-s">Lee facturas escaneadas o en imagen y resume los datos en una tabla.</p>
+        <div class="ap-comp-tags"><span>Escaneos</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Leer facturas</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-wordmasivo"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Word <span>masivo</span></p>
+        <p class="ap-comp-s">Crea documentos personalizados con los datos de una tabla de Excel.</p>
+        <div class="ap-comp-tags"><span>Word</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear documentos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-certificado"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Cartas y <span>certificados</span></p>
+        <p class="ap-comp-s">Llenas nombre, cédula, cargo y fechas, y sale el PDF listo.</p>
+        <div class="ap-comp-tags"><span>Laboral</span><span>Paz y salvo</span></div>
+      </div>
+      <span class="ap-comp-btn">Generar carta</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-actas"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Actas de <span>reunión</span></p>
+        <p class="ap-comp-s">Pegas tus notas y las organiza en asistentes, decisiones y compromisos.</p>
+        <div class="ap-comp-tags"><span>Responsables</span><span>Notas</span></div>
+      </div>
+      <span class="ap-comp-btn">Generar acta</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-nombrador"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Nombrador <span>de archivos</span></p>
+        <p class="ap-comp-s">Nombres uniformes en masa: 2026-12-24_Contrato_ProveedorX_v1</p>
+        <div class="ap-comp-tags"><span>Masivo</span><span>Orden</span></div>
+      </div>
+      <span class="ap-comp-btn">Nombrar archivos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-cuotas"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Simulador <span>de cuotas</span></p>
+        <p class="ap-comp-s">Valor mensual e intereses según monto, tasa y plazo.</p>
+        <div class="ap-comp-tags"><span>Intereses</span><span>Plazo</span></div>
+      </div>
+      <span class="ap-comp-btn">Simular cuota</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-liquidacion"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Calculadora de <span>liquidación</span></p>
+        <p class="ap-comp-s">Estimado de prestaciones según salario y fechas.</p>
+        <div class="ap-comp-tags"><span>Prestaciones</span><span>Estimado</span></div>
+      </div>
+      <span class="ap-comp-btn">Calcular</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-unirpdf"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Unir, dividir u <span>ordenar PDF</span></p>
+        <p class="ap-comp-s">Arma el documento con las páginas que necesitas y en el orden correcto.</p>
+        <div class="ap-comp-tags"><span>Unir</span><span>Dividir</span><span>Ordenar</span></div>
+      </div>
+      <span class="ap-comp-btn">Organizar PDF</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-fotospdf"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Fotos <span>a PDF</span></p>
+        <p class="ap-comp-s">Junta las fotos de tus recibos en un solo documento.</p>
+        <div class="ap-comp-tags"><span>Recibos</span><span>PDF</span></div>
+      </div>
+      <span class="ap-comp-btn">Juntar fotos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-firma"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Firmas <span>de correo</span></p>
+        <p class="ap-comp-s">Llenas tus datos y copias la firma con formato.</p>
+        <div class="ap-comp-tags"><span>Correo</span><span>Copiar y pegar</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear firma</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="operaciones">
+  <h2 class="ap-cat-t">Operaciones</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-coordenadas"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Conversor de <span>coordenadas</span></p>
+        <p class="ap-comp-s">Entre grados, minutos y segundos, decimales y planas.</p>
+        <div class="ap-comp-tags"><span>GMS</span><span>Decimales</span><span>Planas</span></div>
+      </div>
+      <span class="ap-comp-btn">Convertir</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ruido"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Calculadora <span>de ruido</span></p>
+        <p class="ap-comp-s">Promedia decibeles (logarítmico) y corrige por ruido de fondo.</p>
+        <div class="ap-comp-tags"><span>dB</span><span>Ruido de fondo</span></div>
+      </div>
+      <span class="ap-comp-btn">Calcular ruido</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-volumen"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Volumen <span>de aire</span></p>
+        <p class="ap-comp-s">Pasa de caudal y tiempo a volumen en condiciones de referencia.</p>
+        <div class="ap-comp-tags"><span>Caudal</span><span>Tiempo</span></div>
+      </div>
+      <span class="ap-comp-btn">Calcular volumen</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-campo"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">PDF de <span>datos de campo</span></p>
+        <p class="ap-comp-s">Entregas los datos descargados del tablero de Sampler y sale el formato completo.</p>
+        <div class="ap-comp-tags"><span>Sampler</span><span>PDF</span></div>
+      </div>
+      <span class="ap-comp-btn">Generar PDF</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-fotosorden"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Organizador <span>de fotos</span></p>
+        <p class="ap-comp-s">Las renombra por punto y fecha, y arma el registro fotográfico.</p>
+        <div class="ap-comp-tags"><span>Punto</span><span>Fecha</span></div>
+      </div>
+      <span class="ap-comp-btn">Organizar fotos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-pie"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Descriptor <span>de fotos</span></p>
+        <p class="ap-comp-s">Redacta el pie de foto para informes y registros fotográficos.</p>
+        <div class="ap-comp-tags"><span>Pie de foto</span><span>Informes</span></div>
+      </div>
+      <span class="ap-comp-btn">Describir fotos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-preservacion"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Métodos de <span>preservación</span></p>
+        <p class="ap-comp-s">Resumen para todos los parámetros que el laboratorio tiene acreditados.</p>
+        <div class="ap-comp-tags"><span>Muestras</span><span>Consulta</span></div>
+      </div>
+      <span class="ap-comp-btn">Ver métodos</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="comercial">
+  <h2 class="ap-cat-t">Comercial</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ideam"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Acreditaciones <span>IDEAM</span></p>
+        <p class="ap-comp-s">Explora las acreditaciones actuales de todos los laboratorios.</p>
+        <div class="ap-comp-tags"><span>Laboratorios</span><span>Consulta</span></div>
+      </div>
+      <span class="ap-comp-btn">Explorar</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-alcance"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Verificador <span>de alcance</span></p>
+        <p class="ap-comp-s">Cruza los parámetros solicitados con los acreditados y marca cuáles subcontratar.</p>
+        <div class="ap-comp-tags"><span>Acreditados</span><span>Subcontratar</span></div>
+      </div>
+      <span class="ap-comp-btn">Verificar</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-prospecto"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Ficha de <span>prospecto</span></p>
+        <p class="ap-comp-s">Pegas el texto de una web y resume a qué se dedica, sus impactos y qué ofrecerle.</p>
+        <div class="ap-comp-tags"><span>Empresa</span><span>Servicios</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear ficha</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ventacruzada"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Buscador de <span>venta cruzada</span></p>
+        <p class="ap-comp-s">Sugiere servicios complementarios, como ruido para quien solo mide aire.</p>
+        <div class="ap-comp-tags"><span>Clientes</span><span>Sugerencias</span></div>
+      </div>
+      <span class="ap-comp-btn">Buscar servicios</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-chat"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Extractor <span>de WhatsApp</span></p>
+        <p class="ap-comp-s">Genera un Excel con estadísticas básicas desde el backup, con encriptación conocida.</p>
+        <div class="ap-comp-tags"><span>Backup</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Extraer mensajes</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="calidad">
+  <h2 class="ap-cat-t">Calidad</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-espina"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Espina <span>de pescado</span></p>
+        <p class="ap-comp-s">Hagan el análisis en equipo y usen la gráfica en documentos oficiales.</p>
+        <div class="ap-comp-tags"><span>En equipo</span><span>Causas</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear diagrama</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-biblioteca"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Biblioteca de <span>procedimientos</span></p>
+        <p class="ap-comp-s">Resumen de los procedimientos en la acreditación vigente del laboratorio.</p>
+        <div class="ap-comp-tags"><span>Consulta</span><span>Acreditación</span></div>
+      </div>
+      <span class="ap-comp-btn">Abrir biblioteca</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-control"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Cartas <span>de control</span></p>
+        <p class="ap-comp-s">Pegas los datos y señala puntos fuera de límites y tendencias.</p>
+        <div class="ap-comp-tags"><span>Shewhart</span><span>Tendencias</span></div>
+      </div>
+      <span class="ap-comp-btn">Graficar datos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-evaluacion"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Generador de <span>evaluaciones</span></p>
+        <p class="ap-comp-s">Crea un cuestionario a partir de un procedimiento.</p>
+        <div class="ap-comp-tags"><span>Cuestionario</span><span>Formación</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear evaluación</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-versiones"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Inventario <span>de documentos</span></p>
+        <p class="ap-comp-s">Identifica versión, año y nombre de los archivos que subas, y los organiza en Excel.</p>
+        <div class="ap-comp-tags"><span>Versiones</span><span>Excel</span></div>
+      </div>
+      <span class="ap-comp-btn">Identificar</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-competencias"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Matriz de <span>competencias</span></p>
+        <p class="ap-comp-s">Cruza los cargos con la formación requerida.</p>
+        <div class="ap-comp-tags"><span>Cargos</span><span>Formación</span></div>
+      </div>
+      <span class="ap-comp-btn">Ver matriz</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="ap-cat" id="todos">
+  <h2 class="ap-cat-t">Utilidades para todos (probablemente)</h2>
+  <div class="ap-grid">
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-renombrar"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Renombrador <span>masivo</span></p>
+        <p class="ap-comp-s">Cambia el nombre de muchos archivos a la vez con una misma regla.</p>
+        <div class="ap-comp-tags"><span>Archivos</span><span>Una regla</span></div>
+      </div>
+      <span class="ap-comp-btn">Renombrar</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-formatos"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Convertidor <span>de formatos</span></p>
+        <p class="ap-comp-s">De Word o imágenes a PDF, o de HEIC a JPG para las fotos de iPhone.</p>
+        <div class="ap-comp-tags"><span>PDF</span><span>JPG</span><span>HEIC</span></div>
+      </div>
+      <span class="ap-comp-btn">Convertir</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-pdftodo"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">PDF <span>todo en uno</span></p>
+        <p class="ap-comp-s">Une, divide, rota, numera y comprime.</p>
+        <div class="ap-comp-tags"><span>Unir</span><span>Rotar</span><span>Comprimir</span></div>
+      </div>
+      <span class="ap-comp-btn">Editar PDF</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-tachar"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Tachador <span>de datos</span></p>
+        <p class="ap-comp-s">Elimina cédulas, firmas o precios antes de compartir un documento.</p>
+        <div class="ap-comp-tags"><span>Privacidad</span><span>Documentos</span></div>
+      </div>
+      <span class="ap-comp-btn">Tachar datos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-unirexcel"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Unificador <span>de Excel</span></p>
+        <p class="ap-comp-s">Junta varios archivos con las mismas columnas en uno solo.</p>
+        <div class="ap-comp-tags"><span>Excel</span><span>Un archivo</span></div>
+      </div>
+      <span class="ap-comp-btn">Unir archivos</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-enlace"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Enlace directo <span>de WhatsApp</span></p>
+        <p class="ap-comp-s">Escribes número y mensaje, y crea el enlace o el QR.</p>
+        <div class="ap-comp-tags"><span>Enlace</span><span>QR</span></div>
+      </div>
+      <span class="ap-comp-btn">Crear enlace</span>
+    </a>
+
+    <a class="ap-comp" href="template.html">
+      <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-recibo"/></svg></div>
+      <div class="ap-comp-txt">
+        <p class="ap-comp-t">Lector de recibos <span>y facturas</span></p>
+        <p class="ap-comp-s">Saca proveedor, NIT, fecha, valor e IVA para legalizar gastos.</p>
+        <div class="ap-comp-tags"><span>Gastos</span><span>NIT · IVA</span></div>
+      </div>
+      <span class="ap-comp-btn">Leer recibos</span>
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<div id="end-info"></div>
+
+<!-- Imágenes de las cajas: cada <symbol id="img-..."> es el dibujo de una app -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="img-gcms" viewBox="0 0 120 140"><rect class="w sk" x="10" y="12" width="100" height="64" rx="5"/><path class="sk s2" d="M20 20v46h82"/><path class="sm s3" d="M28 66V56"/><path class="sm s3" d="M35 66V42"/><path class="sm s3" d="M42 66V59"/><path class="sm s3" d="M49 66V50"/><path class="sm s3" d="M56 66V36"/><path class="sr s3" d="M62 66V24"/><path class="sm s3" d="M69 66V54"/><path class="sm s3" d="M76 66V45"/><path class="sm s3" d="M84 66V60"/><path class="sm s3" d="M92 66V52"/><text class="k" x="88" y="30" font-size="9" text-anchor="middle">m/z</text><path class="sa s3" d="M60 81v12m-5-5l5 5l5-5"/><rect class="w sg" x="34" y="99" width="52" height="33" rx="3"/><path class="g" d="M34 102q0-3 3-3h46q3 0 3 3v5.25h-52Z"/><path class="sg s1" d="M34 107.2h52"/><path class="sg s1" d="M34 115.5h52"/><path class="sg s1" d="M34 123.8h52"/><path class="sg s1" d="M51.3 99v33"/><path class="sg s1" d="M68.7 99v33"/></symbol>
+<symbol id="img-no2" viewBox="0 0 120 140"><path class="sk s6" d="M38 34L60 24L82 34"/><circle class="b" cx="60" cy="24" r="13"/><circle class="r" cx="36" cy="37" r="11"/><circle class="r" cx="84" cy="37" r="11"/><text class="w" x="60" y="28.5" font-size="13" text-anchor="middle">N</text><text class="w" x="36" y="41" font-size="11" text-anchor="middle">O</text><text class="w" x="84" y="41" font-size="11" text-anchor="middle">O</text><rect class="w sk" x="10" y="60" width="100" height="70" rx="5"/><path class="sk s2" d="M19 67v54h84"/><path class="sm s3" d="M22 114C38 114 42 76 56 76S78 112 100 114"/><path class="sa s2" d="M22 98C34 98 38 84 44 84S52 118 58 118S68 86 74 86S86 98 100 98"/><text class="k" x="87" y="76" font-size="9.5" text-anchor="middle">d²A</text></symbol>
+<symbol id="img-filtros" viewBox="0 0 120 140"><circle class="w sk" cx="50" cy="56" r="38"/><circle class="n" cx="50" cy="56" r="29"/><circle class="k" cx="40" cy="44" r="2.5"/><circle class="k" cx="55" cy="40" r="1.8"/><circle class="k" cx="62" cy="52" r="3"/><circle class="k" cx="48" cy="58" r="2"/><circle class="k" cx="36" cy="62" r="2.8"/><circle class="k" cx="56" cy="68" r="2.4"/><circle class="k" cx="66" cy="64" r="1.6"/><circle class="k" cx="44" cy="72" r="1.7"/><circle class="k" cx="50" cy="49" r="1.3"/><circle class="k" cx="33" cy="52" r="1.5"/><rect class="w sk" x="95" y="26" width="10" height="54" rx="5"/><circle class="r sk" cx="100" cy="83" r="9"/><rect class="r" x="98" y="44.9" width="4" height="35.1" rx="2"/><rect class="k" x="10" y="106" width="32" height="17" rx="3"/><text class="w" x="26.0" y="117.92" font-size="9.5" text-anchor="middle">PM10</text><rect class="m" x="45" y="106" width="34" height="17" rx="3"/><text class="w" x="62.0" y="117.92" font-size="9.5" text-anchor="middle">PM2.5</text><rect class="a" x="82" y="106" width="28" height="17" rx="3"/><text class="w" x="96.0" y="117.92" font-size="9.5" text-anchor="middle">PST</text></symbol>
+<symbol id="img-validacion" viewBox="0 0 120 140"><rect class="w sk" x="14" y="20" width="92" height="76" rx="4"/><path class="k" d="M14 24q0-4 4-4h84q4 0 4 4v10h-92Z"/><path class="sa s3" d="M37.0 16v8M83.0 16v8"/><circle class="n" cx="28" cy="46" r="4"/><circle class="n" cx="28" cy="62" r="4"/><circle class="n" cx="28" cy="78" r="4"/><circle class="n" cx="44" cy="46" r="4"/><circle class="n" cx="44" cy="62" r="4"/><circle class="n" cx="44" cy="78" r="4"/><circle class="n" cx="60" cy="46" r="4"/><circle class="n" cx="60" cy="62" r="4"/><circle class="n" cx="60" cy="78" r="4"/><circle class="n" cx="76" cy="46" r="4"/><circle class="n" cx="76" cy="62" r="4"/><circle class="n" cx="76" cy="78" r="4"/><circle class="n" cx="92" cy="46" r="4"/><circle class="n" cx="92" cy="62" r="4"/><circle class="n" cx="92" cy="78" r="4"/><circle class="g" cx="44" cy="46" r="7"/><path class="sw" d="M40.85 46l2.31 2.66l4.2-4.8999999999999995"/><circle class="g" cx="76" cy="62" r="7"/><path class="sw" d="M72.85 62l2.31 2.66l4.2-4.8999999999999995"/><circle class="g" cx="28" cy="78" r="7"/><path class="sw" d="M24.85 78l2.31 2.66l4.2-4.8999999999999995"/><path class="w sk" d="M76 84h16M80 84v14L66 124q-3 7 5 7h26q8 0 5-7L88 98V84"/><path class="m" d="M73 114h22l5 11q1 3-3 3H71q-4 0-3-3Z"/><circle class="w" cx="82" cy="120" r="2"/><circle class="w" cx="90" cy="117" r="1.6"/></symbol>
+<symbol id="img-ionico" viewBox="0 0 120 140"><path class="sk s4" d="M60 26V112M22 38H98"/><circle class="a" cx="60" cy="24" r="6"/><path class="k" d="M40 116h40l4 10H36Z"/><path class="sk s2" d="M22 38L8 74H36ZM98 38L84 74H112Z"/><path class="m" d="M5 74h34q-3 14-17 14T5 74ZM81 74h34q-3 14-17 14T81 74Z"/><circle class="r" cx="16" cy="64" r="8"/><circle class="r" cx="29" cy="66" r="7"/><circle class="b" cx="92" cy="64" r="8"/><circle class="b" cx="105" cy="66" r="7"/><text class="w" x="16" y="68.5" font-size="13" text-anchor="middle">+</text><text class="w" x="29" y="70" font-size="12" text-anchor="middle">+</text><text class="w" x="92" y="68" font-size="13" text-anchor="middle">−</text><text class="w" x="105" y="70" font-size="12" text-anchor="middle">−</text></symbol>
+<symbol id="img-ftir" viewBox="0 0 120 140"><rect class="w sk" x="10" y="12" width="100" height="62" rx="5"/><path class="sk s2" d="M19 19v46h84"/><path class="sr s2" d="M21 27H34L39 56L43 29H54L58 34L62 28H70L74 60L79 30H86L90 46L94 29H101"/><path class="a" d="M60 82C72 98 80 106 80 115A20 20 0 0 1 40 115C40 106 48 98 60 82Z"/><path class="sw s3" d="M50 114q0 9 8 11"/><text class="k" x="98" y="112" font-size="10" text-anchor="middle">FT-IR</text><path class="sm" d="M10 98q6-6 12 0t12 0M10 110q5-5 10 0t10 0"/></symbol>
+<symbol id="img-metodos" viewBox="0 0 120 140"><path class="w sk" d="M60 34Q38 20 12 28V108Q38 100 60 114Q82 100 108 108V28Q82 20 60 34Z"/><path class="sk" d="M60 34V114"/><rect class="n" x="20" y="42" width="30" height="3" rx="1.5"/><rect class="n" x="20" y="50" width="24.0" height="3" rx="1.5"/><path class="sk s2" d="M30 62h10M32 62v10l-9 16q-2 5 3 5h18q5 0 3-5l-9-16v-10"/><path class="m" d="M26 84h18l3 6q1 2-2 2H26q-3 0-2-2Z"/><circle class="g" cx="74" cy="46" r="5"/><path class="sw" d="M71.75 46l1.6500000000000001 1.9l3.0-3.5"/><rect class="n" x="83" y="44" width="17" height="4" rx="2"/><circle class="g" cx="74" cy="61" r="5"/><path class="sw" d="M71.75 61l1.6500000000000001 1.9l3.0-3.5"/><rect class="n" x="83" y="59" width="17" height="4" rx="2"/><circle class="g" cx="74" cy="76" r="5"/><path class="sw" d="M71.75 76l1.6500000000000001 1.9l3.0-3.5"/><rect class="n" x="83" y="74" width="17" height="4" rx="2"/><circle class="g" cx="74" cy="91" r="5"/><path class="sw" d="M71.75 91l1.6500000000000001 1.9l3.0-3.5"/><rect class="n" x="83" y="89" width="17" height="4" rx="2"/><path class="r" d="M88 22v20l6-5l6 5V24"/></symbol>
+<symbol id="img-recepcion" viewBox="0 0 120 140"><path class="w sk" d="M50 17q0-3 3-3H98L108 24V87q0 3-3 3H53q-3 0-3-3Z"/><path class="sk" d="M98 14V24H108"/><text class="k" x="74" y="32" font-size="7.6" text-anchor="middle">FORMATO</text><rect class="n" x="58" y="38" width="42" height="3" rx="1.5"/><rect class="n" x="58" y="47" width="33.6" height="3" rx="1.5"/><rect class="n" x="58" y="56" width="38.6" height="3" rx="1.5"/><rect class="n" x="58" y="65" width="27.3" height="3" rx="1.5"/><rect class="n" x="58" y="74" width="35.7" height="3" rx="1.5"/><rect class="k" x="19.48" y="62" width="19.040000000000003" height="7" rx="2"/><path class="w sk" d="M21.520000000000003 69v5q-9.520000000000001 3-9.520000000000001 9V124q0 4 4 4h26q4 0 4-4V83q0-6-9.520000000000001-9v-5Z"/><path class="m" d="M14 98.30000000000001h30V124q0 2-2 2H16q-2 0-2-2Z"/><rect class="w sk s1" x="16" y="94" width="26" height="20" rx="2"/><rect class="k" x="19" y="98" width="2" height="12" rx="0"/><rect class="k" x="23" y="98" width="1" height="12" rx="0"/><rect class="k" x="26" y="98" width="3" height="12" rx="0"/><rect class="k" x="31" y="98" width="1" height="12" rx="0"/><rect class="k" x="34" y="98" width="2" height="12" rx="0"/><rect class="k" x="38" y="98" width="1" height="12" rx="0"/><path class="sa s3" d="M54 108h18m-5-5l5 5l-5 5"/><rect class="a" x="80" y="97" width="28" height="26" rx="3"/><path class="sk s2" d="M80 105h28M94 97v11"/></symbol>
+<symbol id="img-agregarpdf" viewBox="0 0 120 140"><path class="w sk" d="M18 17q0-3 3-3H80L94 28V111q0 3-3 3H21q-3 0-3-3Z"/><path class="sk" d="M80 14V28H94"/><rect class="r" x="26" y="22" width="32" height="17" rx="3"/><text class="w" x="42.0" y="34.64" font-size="11.5" text-anchor="middle">PDF</text><rect class="t" x="26" y="48" width="60" height="8" rx="2"/><rect class="t" x="26" y="60" width="60" height="8" rx="2"/><rect class="t" x="26" y="84" width="60" height="8" rx="2"/><rect class="t" x="26" y="96" width="60" height="8" rx="2"/><rect class="g" x="22" y="71" width="68" height="11" rx="2"/><rect class="w" x="27" y="75" width="28" height="3" rx="1.5"/><rect class="w" x="66" y="75" width="18" height="3" rx="1.5"/><circle class="g" cx="94" cy="76" r="14"/><path class="sw" d="M87.0 76h14M94 69.0v14"/><rect class="k" x="58" y="116" width="52" height="16" rx="3"/><text class="w" x="84.0" y="127.24" font-size="9" text-anchor="middle">262338 R</text></symbol>
+<symbol id="img-informepm" viewBox="0 0 120 140"><path class="w sk" d="M14 15q0-3 3-3H72L84 24V101q0 3-3 3H17q-3 0-3-3Z"/><path class="sk" d="M72 12V24H84"/><circle class="t sk s2" cx="38" cy="38" r="15"/><circle class="k" cx="32" cy="34" r="1.8"/><circle class="k" cx="40" cy="31" r="1.8"/><circle class="k" cx="44" cy="41" r="1.8"/><circle class="k" cx="35" cy="44" r="1.8"/><circle class="k" cx="39" cy="38" r="1.8"/><rect class="n" x="58" y="30" width="18" height="3" rx="1.5"/><rect class="n" x="58" y="38" width="14.4" height="3" rx="1.5"/><rect class="n" x="58" y="46" width="16.6" height="3" rx="1.5"/><rect class="n" x="22" y="64" width="52" height="3" rx="1.5"/><rect class="n" x="22" y="73" width="41.6" height="3" rx="1.5"/><rect class="n" x="22" y="82" width="47.8" height="3" rx="1.5"/><rect class="n" x="22" y="91" width="33.8" height="3" rx="1.5"/><path class="a sk" d="M88 64L112 106H64Z"/><path class="sk s4" d="M88 79v12"/><circle class="k" cx="88" cy="98" r="2.6"/><rect class="k" x="16" y="114" width="52" height="14" rx="4"/><text class="w" x="42" y="124.5" font-size="9.5" text-anchor="middle">0.1234 g</text></symbol>
+<symbol id="img-anexos" viewBox="0 0 120 140"><path class="w sk" d="M40 15q0-3 3-3H92L102 22V93q0 3-3 3H43q-3 0-3-3Z"/><path class="sk" d="M92 12V22H102"/><path class="w sk" d="M29 25q0-3 3-3H81L91 32V103q0 3-3 3H32q-3 0-3-3Z"/><path class="sk" d="M81 22V32H91"/><path class="w sk" d="M18 35q0-3 3-3H70L80 42V113q0 3-3 3H21q-3 0-3-3Z"/><path class="sk" d="M70 32V42H80"/><rect class="n" x="27" y="60" width="44" height="3" rx="1.5"/><rect class="n" x="27" y="69" width="35.2" height="3" rx="1.5"/><rect class="n" x="27" y="78" width="40.5" height="3" rx="1.5"/><rect class="n" x="27" y="87" width="28.6" height="3" rx="1.5"/><rect class="n" x="27" y="96" width="37.4" height="3" rx="1.5"/><path class="sa s4" d="M88 88v26a11 11 0 0 1-22 0V84a7.5 7.5 0 0 1 15 0v28a3.5 3.5 0 0 1-7 0V90"/><rect class="m" x="24" y="41" width="32" height="14" rx="3"/><text class="w" x="40.0" y="51.42" font-size="9.5" text-anchor="middle">×100</text></symbol>
+<symbol id="img-subcontratados" viewBox="0 0 120 140"><path class="w sk" d="M8 17q0-3 3-3H34L42 22V55q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M34 14V22H42"/><rect class="r" x="12.0" y="30.0" width="26" height="14" rx="3"/><text class="w" x="25.0" y="40.42" font-size="9.5" text-anchor="middle">PDF</text><path class="w sk" d="M43 11q0-3 3-3H69L77 16V49q0 3-3 3H46q-3 0-3-3Z"/><path class="sk" d="M69 8V16H77"/><rect class="r" x="47.0" y="24.0" width="26" height="14" rx="3"/><text class="w" x="60.0" y="34.42" font-size="9.5" text-anchor="middle">PDF</text><path class="w sk" d="M78 17q0-3 3-3H104L112 22V55q0 3-3 3H81q-3 0-3-3Z"/><path class="sk" d="M104 14V22H112"/><rect class="r" x="82.0" y="30.0" width="26" height="14" rx="3"/><text class="w" x="95.0" y="40.42" font-size="9.5" text-anchor="middle">PDF</text><path class="sa s3" d="M25 62L46 80M95 62L74 80M60 56V78"/><rect class="w sg" x="24" y="86" width="72" height="44" rx="3"/><path class="g" d="M24 89q0-3 3-3h66q3 0 3 3v8.0h-72Z"/><path class="sg s1" d="M24 97.0h72"/><path class="sg s1" d="M24 108.0h72"/><path class="sg s1" d="M24 119.0h72"/><path class="sg s1" d="M42.0 86v44"/><path class="sg s1" d="M60.0 86v44"/><path class="sg s1" d="M78.0 86v44"/></symbol>
+<symbol id="img-tipo2" viewBox="0 0 120 140"><path class="w sk" d="M6 15q0-3 3-3H31L38 19V49q0 3-3 3H9q-3 0-3-3Z"/><path class="sk" d="M31 12V19H38"/><g transform="translate(22 42) scale(0.75)"><path class="r" d="M0 0C-5-9-12-14-12-22A12 12 0 0 1 12-22C12-14 5-9 0 0Z"/><circle class="w" cx="0" cy="-22" r="5"/></g><path class="w sk" d="M44 15q0-3 3-3H69L76 19V49q0 3-3 3H47q-3 0-3-3Z"/><path class="sk" d="M69 12V19H76"/><path class="sm s2" d="M53 30a5 5 0 0 1 5-5h3a5 5 0 0 1 0 10h-1M66 34a5 5 0 0 1-5 5h-3a5 5 0 0 1 0-10h1"/><path class="w sk" d="M82 15q0-3 3-3H107L114 19V49q0 3-3 3H85q-3 0-3-3Z"/><path class="sk" d="M107 12V19H114"/><path class="m sk s2" d="M95 24h6M96 24v7l-6 11h16l-6-11v-7"/><path class="sa s3" d="M22 56l22 13M98 56l-22 13M60 56v12"/><path class="w sk" d="M34 77q0-3 3-3H76L86 84V129q0 3-3 3H37q-3 0-3-3Z"/><path class="sk" d="M76 74V84H86"/><text class="k" x="60" y="98" font-size="20" text-anchor="middle">II</text><rect class="n" x="42" y="106" width="36" height="3" rx="1.5"/><rect class="n" x="42" y="113" width="28.8" height="3" rx="1.5"/><rect class="n" x="42" y="120" width="33.1" height="3" rx="1.5"/></symbol>
+<symbol id="img-ocr" viewBox="0 0 120 140"><path class="sa s4" d="M12 30V16H26M94 16h14V30M12 60V74H26M94 74h14V60"/><rect class="w" x="20" y="23" width="80" height="44" rx="3"/><path class="sb" d="M27 39c4-10 9-8 7 0s4 8 8-2s8-6 6 2s5 6 9-2s8-4 8 2s6 4 10-3s8-2 10 1M27 57c6-9 9-4 9 0s6 2 9-3s8-2 9 2s7 1 10-3"/><path class="sa s3" d="M60 80v10m-5-5l5 5l5-5"/><path class="w sk" d="M24 100q0-3 3-3H87L96 106V128q0 3-3 3H27q-3 0-3-3Z"/><path class="sk" d="M87 97V106H96"/><text class="k" x="32" y="114" font-size="12" text-anchor="start">Abc 123</text><rect class="n" x="32" y="120" width="50" height="3" rx="1.5"/></symbol>
+<symbol id="img-normativa" viewBox="0 0 120 140"><rect class="w sk" x="10" y="16" width="100" height="104" rx="5"/><path class="sk s2" d="M22 26v82h80"/><rect class="m" x="29" y="72" width="12" height="35" rx="2"/><rect class="m" x="47" y="58" width="12" height="49" rx="2"/><rect class="r" x="65" y="36" width="12" height="71" rx="2"/><rect class="m" x="83" y="80" width="12" height="27" rx="2"/><path class="sr s3" d="M22 50H102" stroke-dasharray="7 5"/><text class="rt" x="40" y="45" font-size="9.5" text-anchor="middle">Límite</text></symbol>
+<symbol id="img-coordenadas" viewBox="0 0 120 140"><circle class="sky sk" cx="56" cy="56" r="42"/><path class="g" d="M30 34q14-12 24-6t2 18t-16 8t-14-6ZM62 62q14-6 22 2t-6 20t-14 0t-2-22Z"/><path class="sk s1" d="M14 56H98M56 14C32 36 32 76 56 98M56 14C80 36 80 76 56 98"/><g transform="translate(72 56) scale(1.25)"><path class="r" d="M0 0C-5-9-12-14-12-22A12 12 0 0 1 12-22C12-14 5-9 0 0Z"/><circle class="w" cx="0" cy="-22" r="5"/></g><rect class="w sk s1" x="10" y="106" width="50" height="13" rx="3"/><text class="k" x="35.0" y="115.3" font-size="7.6" text-anchor="middle">4°35′56″</text><rect class="w sk s1" x="64" y="106" width="46" height="13" rx="3"/><text class="k" x="87.0" y="115.3" font-size="7.6" text-anchor="middle">4.5989</text><path class="sa" d="M56 124h12m-4-4l4 4l-4 4"/></symbol>
+<symbol id="img-facturas" viewBox="0 0 120 140"><path class="w sk" d="M30 11q0-3 3-3H80L90 18V63q0 3-3 3H33q-3 0-3-3Z"/><path class="sk" d="M80 8V18H90"/><text class="k" x="57" y="25" font-size="8" text-anchor="middle">FACTURA</text><rect class="n" x="38" y="30" width="44" height="3" rx="1.5"/><rect class="n" x="38" y="38" width="35.2" height="3" rx="1.5"/><rect class="n" x="38" y="46" width="40.5" height="3" rx="1.5"/><text class="g" x="76" y="60" font-size="13" text-anchor="middle">$</text><path class="k" d="M12 58h96q6 0 6 6v16q0 6-6 6H12q-6 0-6-6V64q0-6 6-6Z"/><rect class="lcd" x="16" y="64" width="88" height="5" rx="2"/><circle class="g" cx="100" cy="77" r="3"/><path class="sa s3" d="M60 89v8m-5-5l5 5l5-5"/><rect class="w sg" x="26" y="103" width="68" height="30" rx="3"/><path class="g" d="M26 106q0-3 3-3h62q3 0 3 3v7.0h-68Z"/><path class="sg s1" d="M26 113.0h68"/><path class="sg s1" d="M26 123.0h68"/><path class="sg s1" d="M43.0 103v30"/><path class="sg s1" d="M60.0 103v30"/><path class="sg s1" d="M77.0 103v30"/></symbol>
+<symbol id="img-wordmasivo" viewBox="0 0 120 140"><rect class="w sg" x="8" y="14" width="54" height="46" rx="3"/><path class="g" d="M8 17q0-3 3-3h48q3 0 3 3v8.5h-54Z"/><path class="sg s1" d="M8 25.5h54"/><path class="sg s1" d="M8 37.0h54"/><path class="sg s1" d="M8 48.5h54"/><path class="sg s1" d="M26.0 14v46"/><path class="sg s1" d="M44.0 14v46"/><path class="sa s3" d="M66 36q22 0 22 22m-5-6l5 6l5-6"/><path class="w sk" d="M8 85q0-3 3-3H35L42 89V125q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M35 82V89H42"/><rect class="b" x="17.0" y="89" width="16" height="14" rx="3"/><text class="w" x="25.0" y="99.96" font-size="11" text-anchor="middle">W</text><rect class="n" x="13" y="108" width="24" height="2" rx="1.5"/><rect class="n" x="13" y="113" width="19.2" height="2" rx="1.5"/><path class="w sk" d="M34 79q0-3 3-3H61L68 83V119q0 3-3 3H37q-3 0-3-3Z"/><path class="sk" d="M61 76V83H68"/><rect class="b" x="43.0" y="83" width="16" height="14" rx="3"/><text class="w" x="51.0" y="93.96" font-size="11" text-anchor="middle">W</text><rect class="n" x="39" y="102" width="24" height="2" rx="1.5"/><rect class="n" x="39" y="107" width="19.2" height="2" rx="1.5"/><path class="w sk" d="M62 85q0-3 3-3H93L100 89V129q0 3-3 3H65q-3 0-3-3Z"/><path class="sk" d="M93 82V89H100"/><rect class="b" x="73.0" y="89" width="16" height="14" rx="3"/><text class="w" x="81.0" y="99.96" font-size="11" text-anchor="middle">W</text><rect class="n" x="67" y="108" width="28" height="2" rx="1.5"/><rect class="n" x="67" y="113" width="22.4" height="2" rx="1.5"/><rect class="k" x="82" y="68" width="28" height="14" rx="3"/><text class="w" x="96.0" y="78.42" font-size="9.5" text-anchor="middle">×50</text></symbol>
+<symbol id="img-certificado" viewBox="0 0 120 140"><path class="w sk" d="M16 15q0-3 3-3H84L96 24V109q0 3-3 3H19q-3 0-3-3Z"/><path class="sk" d="M84 12V24H96"/><text class="k" x="50" y="34" font-size="10" text-anchor="middle">CERTIFICA</text><rect class="n" x="26" y="44" width="60" height="3" rx="1.5"/><rect class="n" x="26" y="53" width="48.0" height="3" rx="1.5"/><rect class="n" x="26" y="62" width="55.2" height="3" rx="1.5"/><rect class="n" x="26" y="71" width="39.0" height="3" rx="1.5"/><path class="sb" d="M26 98c6-14 10-12 9-3s6 4 9-2s5 3 12 0"/><path class="r" d="M82 96l-7 32l11-6l11 6l-7-32"/><circle class="a" cx="86" cy="92" r="16"/><circle class="sw s2" cx="86" cy="92" r="11"/><path class="sw s3" d="M80 92l4 5l8-9"/></symbol>
+<symbol id="img-actas" viewBox="0 0 120 140"><g transform="translate(28 38) scale(1.1)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="m" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><g transform="translate(92 38) scale(1.1)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="k" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><g transform="translate(60 34) scale(1.2)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="a" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><rect class="k" x="8" y="46" width="104" height="9" rx="4"/><path class="w sk" d="M24 69q0-3 3-3H86L96 76V129q0 3-3 3H27q-3 0-3-3Z"/><path class="sk" d="M86 66V76H96"/><circle class="g" cx="36" cy="82" r="5.5"/><path class="sw" d="M33.525 82l1.8150000000000002 2.09l3.3-3.8499999999999996"/><circle class="g" cx="36" cy="99" r="5.5"/><path class="sw" d="M33.525 99l1.8150000000000002 2.09l3.3-3.8499999999999996"/><circle class="w sk s2" cx="36" cy="116" r="5.5"/><rect class="n" x="47" y="80" width="38" height="3" rx="1.5"/><rect class="n" x="47" y="97" width="34" height="3" rx="1.5"/><rect class="n" x="47" y="114" width="38" height="3" rx="1.5"/></symbol>
+<symbol id="img-nombrador" viewBox="0 0 120 140"><path class="a" d="M10 26q0-5 5-5h28l8 9h54q5 0 5 5v55q0 5-5 5H15q-5 0-5-5Z"/><rect class="w" x="20" y="40" width="80" height="14" rx="3"/><rect class="m" x="24" y="43" width="7" height="8" rx="1"/><text class="k" x="35" y="50" font-size="7.6" text-anchor="start">2026-12-24_v1</text><rect class="w" x="20" y="57" width="80" height="14" rx="3"/><rect class="m" x="24" y="60" width="7" height="8" rx="1"/><text class="k" x="35" y="67" font-size="7.6" text-anchor="start">2026-12-24_v2</text><rect class="w" x="20" y="74" width="80" height="14" rx="3"/><rect class="m" x="24" y="77" width="7" height="8" rx="1"/><text class="k" x="35" y="84" font-size="7.6" text-anchor="start">2026-12-24_v3</text><g transform="translate(74 130) rotate(55) scale(0.95)"><path class="skin" d="M0 0l-4-9h8Z"/><path class="k" d="M0 0l-1.6-3.6h3.2Z"/><rect class="a" x="-4" y="-34" width="8" height="25" rx="0"/><rect class="r" x="-4" y="-39" width="8" height="6" rx="1.5"/></g><text class="k" x="38" y="122" font-size="14" text-anchor="middle">Aa_01</text></symbol>
+<symbol id="img-cuotas" viewBox="0 0 120 140"><rect class="k" x="12" y="16" width="56" height="70" rx="6"/><rect class="lcd" x="18" y="22" width="44" height="15" rx="2"/><rect class="w" x="18.0" y="43" width="12.0" height="8" rx="2"/><rect class="w" x="34.0" y="43" width="12.0" height="8" rx="2"/><rect class="a" x="50.0" y="43" width="12.0" height="8" rx="2"/><rect class="w" x="18.0" y="55" width="12.0" height="8" rx="2"/><rect class="w" x="34.0" y="55" width="12.0" height="8" rx="2"/><rect class="a" x="50.0" y="55" width="12.0" height="8" rx="2"/><rect class="w" x="18.0" y="67" width="12.0" height="8" rx="2"/><rect class="w" x="34.0" y="67" width="12.0" height="8" rx="2"/><rect class="a" x="50.0" y="67" width="12.0" height="8" rx="2"/><text class="kd" x="40" y="32.5" font-size="10" text-anchor="middle">12 × $</text><rect class="m" x="14" y="120" width="13" height="8" rx="2"/><rect class="m" x="31" y="113" width="13" height="15" rx="2"/><rect class="m" x="48" y="106" width="13" height="22" rx="2"/><rect class="m" x="65" y="98" width="13" height="30" rx="2"/><rect class="m" x="82" y="90" width="13" height="38" rx="2"/><rect class="m" x="99" y="82" width="13" height="46" rx="2"/><circle class="a" cx="92" cy="30" r="17"/><circle class="sw s1" cx="92" cy="30" r="14"/><text class="w" x="92" y="37.14" font-size="19.549999999999997" text-anchor="middle">$</text><text class="k" x="92" y="64" font-size="10" text-anchor="middle">% tasa</text></symbol>
+<symbol id="img-liquidacion" viewBox="0 0 120 140"><rect class="w sk" x="12" y="16" width="62" height="56" rx="4"/><path class="k" d="M12 20q0-4 4-4h54q4 0 4 4v10h-62Z"/><path class="sa s3" d="M27.5 12v8M58.5 12v8"/><circle class="n" cx="24" cy="42" r="3.4"/><circle class="n" cx="24" cy="54" r="3.4"/><circle class="n" cx="24" cy="65" r="3.4"/><circle class="n" cx="37" cy="42" r="3.4"/><circle class="n" cx="37" cy="54" r="3.4"/><circle class="n" cx="37" cy="65" r="3.4"/><circle class="n" cx="50" cy="42" r="3.4"/><circle class="n" cx="50" cy="54" r="3.4"/><circle class="n" cx="50" cy="65" r="3.4"/><circle class="n" cx="63" cy="42" r="3.4"/><circle class="n" cx="63" cy="54" r="3.4"/><circle class="n" cx="63" cy="65" r="3.4"/><circle class="r" cx="63" cy="65" r="5"/><rect class="g" x="22" y="80" width="82" height="44" rx="5"/><rect class="sw s2" x="27" y="85" width="72" height="34" rx="3"/><circle class="w" cx="63" cy="102" r="11"/><text class="g" x="63" y="107.5" font-size="15" text-anchor="middle">$</text><g transform="translate(94 60) scale(1.35)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="k" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g></symbol>
+<symbol id="img-unirpdf" viewBox="0 0 120 140"><path class="w sk" d="M10 15q0-3 3-3H40L48 20V57q0 3-3 3H13q-3 0-3-3Z"/><path class="sk" d="M40 12V20H48"/><rect class="r" x="16.0" y="30.0" width="26" height="14" rx="3"/><text class="w" x="29.0" y="40.42" font-size="9.5" text-anchor="middle">PDF</text><path class="w sk" d="M72 15q0-3 3-3H102L110 20V57q0 3-3 3H75q-3 0-3-3Z"/><path class="sk" d="M102 12V20H110"/><rect class="r" x="78.0" y="30.0" width="26" height="14" rx="3"/><text class="w" x="91.0" y="40.42" font-size="9.5" text-anchor="middle">PDF</text><path class="sa s3" d="M29 64v10q0 6 6 6h10M91 64v10q0 6-6 6h-10"/><path class="w sk" d="M39 77q0-3 3-3H73L81 82V125q0 3-3 3H42q-3 0-3-3Z"/><path class="sk" d="M73 74V82H81"/><rect class="r" x="47.0" y="95.0" width="26" height="14" rx="3"/><text class="w" x="60.0" y="105.42" font-size="9.5" text-anchor="middle">PDF</text><circle class="sr" cx="18" cy="112" r="6"/><circle class="sr" cx="18" cy="126" r="6"/><path class="sr" d="M23 115l12 9M23 123l12-9"/><path class="sm" d="M94 100v22m-4-4l4 4l4-4M106 122v-22m-4 4l4-4l4 4"/></symbol>
+<symbol id="img-fotospdf" viewBox="0 0 120 140"><g transform="rotate(-9 34 34)"><rect class="w sk" x="10" y="16" width="50" height="40" rx="3"/><rect class="sky" x="14" y="20" width="42" height="32" rx="1"/><circle class="a" cx="48" cy="27" r="4"/><path class="g" d="M14 52l14.7-16.8l10.5 10.0l6.3-4.8l10.5 11.6Z"/></g><g transform="rotate(8 84 38)"><rect class="w sk" x="58" y="20" width="50" height="40" rx="3"/><rect class="sky" x="62" y="24" width="42" height="32" rx="1"/><circle class="a" cx="96" cy="31" r="4"/><path class="g" d="M62 56l14.7-16.8l10.5 10.0l6.3-4.8l10.5 11.6Z"/></g><rect class="w sk" x="34" y="34" width="52" height="42" rx="3"/><rect class="sky" x="38" y="38" width="44" height="34" rx="1"/><circle class="a" cx="74" cy="45" r="4"/><path class="g" d="M38 72l15.4-17.6l11.0 10.5l6.6-5.0l11.0 12.2Z"/><path class="sa s3" d="M60 80v10m-5-5l5 5l5-5"/><path class="w sk" d="M36 99q0-3 3-3H75L84 105V131q0 3-3 3H39q-3 0-3-3Z"/><path class="sk" d="M75 96V105H84"/><rect class="r" x="43" y="108" width="34" height="17" rx="3"/><text class="w" x="60.0" y="120.82" font-size="12" text-anchor="middle">PDF</text></symbol>
+<symbol id="img-firma" viewBox="0 0 120 140"><path class="w sk" d="M10 28h100v62H10Z"/><path class="sk" d="M10 28l50 36l50-36"/><rect class="w sk" x="22" y="72" width="86" height="54" rx="5"/><circle class="t" cx="42" cy="94" r="12"/><g transform="translate(42 99) scale(0.95)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="m" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><rect class="k" x="60" y="82" width="38" height="5" rx="2"/><rect class="n" x="60" y="92" width="30" height="3" rx="1.5"/><rect class="n" x="60" y="99" width="34" height="3" rx="1.5"/><path class="sb" d="M60 114c4-9 8-6 7 0s5 2 8-2s4 2 12 0"/></symbol>
+<symbol id="img-ruido" viewBox="0 0 120 140"><rect class="k" x="36" y="40" width="42" height="86" rx="9"/><rect class="n" x="48" y="14" width="18" height="28" rx="9"/><path class="sk s1" d="M49 22h16M49 29h16"/><rect class="lcd" x="42" y="50" width="30" height="24" rx="3"/><text class="kd" x="57" y="64" font-size="11.5" text-anchor="middle">68.5</text><text class="kd" x="57" y="72" font-size="7" text-anchor="middle">dB</text><circle class="w" cx="47" cy="88" r="4"/><circle class="w" cx="47" cy="101" r="4"/><circle class="w" cx="57" cy="88" r="4"/><circle class="w" cx="57" cy="101" r="4"/><circle class="w" cx="67" cy="88" r="4"/><circle class="w" cx="67" cy="101" r="4"/><circle class="a" cx="57" cy="114" r="4"/><path class="sa s3" d="M28 16q-7 11 0 24M18 9q-12 19 0 38M86 16q7 11 0 24M96 9q12 19 0 38"/></symbol>
+<symbol id="img-volumen" viewBox="0 0 120 140"><path class="sb s3" d="M12 26h48q10 0 10-8t-9-7M12 40h74q12 0 12 10t-11 8M12 54h36"/><path class="w sk" d="M36 80l26-12l26 12v32l-26 14l-26-14Z"/><path class="sk" d="M36 80l26 13l26-13M62 93v33"/><path class="m" d="M36 80l26 13v33l-26-14Z"/><text class="k" x="76" y="112" font-size="13" text-anchor="middle">m³</text><circle class="w sk" cx="96" cy="82" r="14"/><path class="sr" d="M96 82v-8M96 82l6 3M92 64h8"/><circle class="k" cx="96" cy="82" r="1.8"/></symbol>
+<symbol id="img-campo" viewBox="0 0 120 140"><rect class="k" x="10" y="14" width="60" height="80" rx="7"/><rect class="w" x="15" y="20" width="50" height="66" rx="3"/><text class="k" x="40" y="32" font-size="8.5" text-anchor="middle">CAMPO</text><rect class="n" x="20" y="38" width="18" height="5" rx="2"/><rect class="m" x="42" y="38" width="18" height="5" rx="2"/><rect class="n" x="20" y="48" width="18" height="5" rx="2"/><rect class="a" x="42" y="48" width="18" height="5" rx="2"/><rect class="n" x="20" y="58" width="18" height="5" rx="2"/><rect class="m" x="42" y="58" width="18" height="5" rx="2"/><rect class="n" x="20" y="68" width="18" height="5" rx="2"/><rect class="g" x="42" y="68" width="18" height="5" rx="2"/><path class="b" d="M98 24c8 12 12 17 12 24a12 12 0 0 1-24 0c0-7 4-12 12-24Z"/><path class="sa s3" d="M74 74q12 0 12 14m-5-5l5 5l5-5"/><path class="w sk" d="M62 99q0-3 3-3H103L112 105V129q0 3-3 3H65q-3 0-3-3Z"/><path class="sk" d="M103 96V105H112"/><rect class="r" x="70" y="107" width="34" height="17" rx="3"/><text class="w" x="87.0" y="119.82" font-size="12" text-anchor="middle">PDF</text></symbol>
+<symbol id="img-fotosorden" viewBox="0 0 120 140"><rect class="w sk" x="10" y="12" width="46" height="36" rx="3"/><rect class="sky" x="14" y="16" width="38" height="28" rx="1"/><circle class="a" cx="44" cy="23" r="4"/><path class="g" d="M14 44l13.3-15.1l9.5 9.0l5.7-4.3l9.5 10.4Z"/><rect class="m" x="13" y="50" width="40" height="12" rx="3"/><text class="w" x="33.0" y="58.88" font-size="8" text-anchor="middle">P1 · 24/12</text><rect class="w sk" x="64" y="12" width="46" height="36" rx="3"/><rect class="sky" x="68" y="16" width="38" height="28" rx="1"/><circle class="a" cx="98" cy="23" r="4"/><path class="g" d="M68 44l13.3-15.1l9.5 9.0l5.7-4.3l9.5 10.4Z"/><rect class="m" x="67" y="50" width="40" height="12" rx="3"/><text class="w" x="87.0" y="58.88" font-size="8" text-anchor="middle">P1 · 24/12</text><rect class="w sk" x="10" y="72" width="46" height="36" rx="3"/><rect class="sky" x="14" y="76" width="38" height="28" rx="1"/><circle class="a" cx="44" cy="83" r="4"/><path class="g" d="M14 104l13.3-15.1l9.5 9.0l5.7-4.3l9.5 10.4Z"/><rect class="m" x="13" y="110" width="40" height="12" rx="3"/><text class="w" x="33.0" y="118.88" font-size="8" text-anchor="middle">P2 · 24/12</text><rect class="w sk" x="64" y="72" width="46" height="36" rx="3"/><rect class="sky" x="68" y="76" width="38" height="28" rx="1"/><circle class="a" cx="98" cy="83" r="4"/><path class="g" d="M68 104l13.3-15.1l9.5 9.0l5.7-4.3l9.5 10.4Z"/><rect class="m" x="67" y="110" width="40" height="12" rx="3"/><text class="w" x="87.0" y="118.88" font-size="8" text-anchor="middle">P2 · 24/12</text><circle class="a" cx="60" cy="66" r="11"/><path class="sw" d="M55 62h10M55 66h10M55 70h6"/></symbol>
+<symbol id="img-pie" viewBox="0 0 120 140"><rect class="w sk" x="12" y="12" width="96" height="96" rx="4"/><rect class="sky" x="18" y="18" width="84" height="58" rx="2"/><circle class="a" cx="84" cy="32" r="7"/><path class="g" d="M18 76l26-32l18 20l12-12l28 24Z"/><path class="b" d="M18 76h84v-6q-20-6-42 0t-42 0Z"/><text class="k" x="22" y="89" font-size="9" text-anchor="start">Punto 1:</text><rect class="n" x="62" y="84" width="36" height="4" rx="2"/><rect class="n" x="22" y="95" width="60" height="4" rx="2"/><g transform="translate(86 102) rotate(40) scale(1)"><path class="skin" d="M0 0l-4-9h8Z"/><path class="k" d="M0 0l-1.6-3.6h3.2Z"/><rect class="a" x="-4" y="-34" width="8" height="25" rx="0"/><rect class="r" x="-4" y="-39" width="8" height="6" rx="1.5"/></g><rect class="t" x="22" y="116" width="46" height="12" rx="3"/></symbol>
+<symbol id="img-preservacion" viewBox="0 0 120 140"><rect class="k" x="16.6" y="46" width="16.8" height="7" rx="2"/><path class="w sk" d="M18.4 53v5q-8.4 3-8.4 9V112q0 4 4 4h22q4 0 4-4V67q0-6-8.4-9v-5Z"/><path class="m" d="M12 84.5h26V112q0 2-2 2H14q-2 0-2-2Z"/><rect class="k" x="51.6" y="34" width="16.8" height="7" rx="2"/><path class="w sk" d="M53.4 41v5q-8.4 3-8.4 9V112q0 4 4 4h22q4 0 4-4V55q0-6-8.4-9v-5Z"/><path class="a" d="M47 79.1h26V112q0 2-2 2H49q-2 0-2-2Z"/><rect class="k" x="86.6" y="46" width="16.8" height="7" rx="2"/><path class="w sk" d="M88.4 53v5q-8.4 3-8.4 9V112q0 4 4 4h22q4 0 4-4V67q0-6-8.4-9v-5Z"/><path class="b" d="M82 84.5h26V112q0 2-2 2H84q-2 0-2-2Z"/><rect class="w sk s1" x="14" y="92" width="22" height="12" rx="2"/><rect class="w sk s1" x="49" y="86" width="22" height="12" rx="2"/><rect class="w sk s1" x="84" y="92" width="22" height="12" rx="2"/><text class="k" x="25" y="101" font-size="8" text-anchor="middle">pH</text><text class="k" x="60" y="95" font-size="8" text-anchor="middle">H⁺</text><text class="k" x="95" y="101" font-size="8" text-anchor="middle">4°C</text><g transform="translate(24 24) rotate(0)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><g transform="translate(24 24) rotate(60)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><g transform="translate(24 24) rotate(120)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><g transform="translate(97 24) rotate(0)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><g transform="translate(97 24) rotate(60)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><g transform="translate(97 24) rotate(120)"><path class="sb" d="M0-13V13M-3.9-11.0L0-7.2L3.9-11.0M-3.9 11.0L0 7.2L3.9 11.0"/></g><rect class="k" x="6" y="120" width="108" height="7" rx="3"/></symbol>
+<symbol id="img-ideam" viewBox="0 0 120 140"><path class="g sk" d="M42 10L62 16L80 12L88 34L82 54L92 74L76 96L62 118L50 96L30 86L20 62L30 44L26 26Z"/><g transform="translate(46 48) scale(0.8)"><path class="r" d="M0 0C-5-9-12-14-12-22A12 12 0 0 1 12-22C12-14 5-9 0 0Z"/><circle class="w" cx="0" cy="-22" r="5"/></g><g transform="translate(66 74) scale(0.8)"><path class="r" d="M0 0C-5-9-12-14-12-22A12 12 0 0 1 12-22C12-14 5-9 0 0Z"/><circle class="w" cx="0" cy="-22" r="5"/></g><g transform="translate(68 36) scale(0.65)"><path class="r" d="M0 0C-5-9-12-14-12-22A12 12 0 0 1 12-22C12-14 5-9 0 0Z"/><circle class="w" cx="0" cy="-22" r="5"/></g><circle class="a sk" cx="88" cy="96" r="18"/><path class="r" d="M80 112l-4 20l12-6l12 6l-4-20"/><circle class="a" cx="88" cy="96" r="18"/><path class="sw s4" d="M80 96l6 7l11-13"/></symbol>
+<symbol id="img-alcance" viewBox="0 0 120 140"><rect class="w sk" x="18" y="18" width="84" height="106" rx="6"/><rect class="k" x="42" y="10" width="36" height="16" rx="5"/><circle class="g" cx="34" cy="44" r="8"/><path class="sw" d="M30.4 44l2.64 3.04l4.8-5.6"/><rect class="n" x="48" y="41" width="42" height="6" rx="3"/><circle class="g" cx="34" cy="64" r="8"/><path class="sw" d="M30.4 64l2.64 3.04l4.8-5.6"/><rect class="n" x="48" y="61" width="34" height="6" rx="3"/><circle class="r" cx="34" cy="84" r="8"/><path class="sw" d="M31.2 81.2l5.6 5.6m0-5.6l-5.6 5.6"/><rect class="pink" x="48" y="81" width="40" height="6" rx="3"/><circle class="g" cx="34" cy="104" r="8"/><path class="sw" d="M30.4 104l2.64 3.04l4.8-5.6"/><rect class="n" x="48" y="101" width="30" height="6" rx="3"/><rect class="r" x="80" y="76" width="30" height="16" rx="3"/><text class="w" x="95.0" y="87.42" font-size="9.5" text-anchor="middle">Ext.</text></symbol>
+<symbol id="img-prospecto" viewBox="0 0 120 140"><rect class="w sk" x="8" y="12" width="104" height="68" rx="5"/><path class="k" d="M8 17q0-5 5-5h94q5 0 5 5v7H8Z"/><circle class="r" cx="15" cy="18" r="2"/><circle class="a" cx="22" cy="18" r="2"/><circle class="g" cx="29" cy="18" r="2"/><path class="m" d="M20 70V48l14 9v-9l14 9V38h8v32Z"/><path class="sk" d="M52 34q0-6 7-6"/><rect class="n" x="66" y="36" width="36" height="3" rx="1.5"/><rect class="n" x="66" y="44" width="28.8" height="3" rx="1.5"/><rect class="n" x="66" y="52" width="33.1" height="3" rx="1.5"/><rect class="n" x="66" y="60" width="23.4" height="3" rx="1.5"/><path class="sa s3" d="M34 84v10m-5-5l5 5l5-5"/><rect class="w sk" x="12" y="100" width="96" height="32" rx="5"/><path class="g" d="M22 122q-2-16 18-16q0 18-16 17q4-8 9-11"/><rect class="n" x="50" y="108" width="48" height="3" rx="1.5"/><rect class="n" x="50" y="115" width="38.4" height="3" rx="1.5"/><rect class="n" x="50" y="122" width="44.2" height="3" rx="1.5"/></symbol>
+<symbol id="img-ventacruzada" viewBox="0 0 120 140"><circle class="m" cx="38" cy="48" r="28"/><circle class="a" cx="82" cy="48" r="28"/><path class="k" d="M60 30.7a28 28 0 0 1 0 34.6a28 28 0 0 1 0-34.6Z"/><path class="sw s3" d="M20 42h20q6 0 6-5t-6-4M20 50h26M20 58h16"/><path class="w sw s2" d="M76 44v9h6l8 7V37l-8 7ZM96 42q4 6 0 13"/><circle class="g" cx="60" cy="88" r="12"/><path class="sw" d="M54.0 88h12M60 82.0v12"/><path class="sk s3" d="M22 104h9l9 22h44l8-16H34"/><circle class="k" cx="46" cy="132" r="4"/><circle class="k" cx="78" cy="132" r="4"/></symbol>
+<symbol id="img-chat" viewBox="0 0 120 140"><rect class="k" x="10" y="10" width="60" height="104" rx="9"/><rect class="t" x="15" y="19" width="50" height="84" rx="3"/><rect class="g" x="20" y="25" width="34" height="15" rx="7"/><path class="g" d="M27 37l-3 10l13-8Z"/><rect class="w" x="27" y="48" width="34" height="15" rx="7"/><path class="w" d="M34 60l-3 10l13-8Z"/><rect class="g" x="20" y="71" width="34" height="15" rx="7"/><path class="g" d="M27 83l-3 10l13-8Z"/><rect class="w" x="25" y="29" width="24" height="2.5" rx="1.5"/><rect class="w" x="25" y="34" width="19.2" height="2.5" rx="1.5"/><rect class="n" x="32" y="52" width="24" height="2.5" rx="1.5"/><rect class="n" x="32" y="57" width="19.2" height="2.5" rx="1.5"/><rect class="w" x="25" y="75" width="24" height="2.5" rx="1.5"/><rect class="w" x="25" y="80" width="19.2" height="2.5" rx="1.5"/><circle class="w sk" cx="92" cy="34" r="16"/><path class="a" d="M92 34V18A16 16 0 0 1 106 42Z"/><rect class="w sg" x="56" y="78" width="56" height="50" rx="4"/><rect class="g" x="62" y="108" width="8" height="14" rx="1"/><rect class="g" x="74" y="96" width="8" height="26" rx="1"/><rect class="g" x="86" y="102" width="8" height="20" rx="1"/><rect class="g" x="98" y="86" width="8" height="36" rx="1"/><path class="sa" d="M82 60q8 0 8 12m-4-4l4 4l4-4"/></symbol>
+<symbol id="img-espina" viewBox="0 0 120 140"><path class="sk s4" d="M10 70H88"/><path class="r" d="M86 52q26 4 26 18t-26 18Z"/><circle class="w" cx="97" cy="65" r="2.6"/><path class="sk s4" d="M10 70l-4-14M10 70l-4 14"/><path class="sm s4" d="M26 34L42 70M50 34L66 70M26 106L42 70M50 106L66 70"/><path class="sa" d="M22 48h10M20 92h10M46 48h10M46 92h10"/><rect class="k" x="6" y="22" width="29" height="13" rx="3"/><rect class="k" x="6" y="105" width="29" height="13" rx="3"/><rect class="k" x="38" y="22" width="29" height="13" rx="3"/><rect class="k" x="38" y="105" width="29" height="13" rx="3"/><text class="w" x="20.5" y="31.3" font-size="7" text-anchor="middle">Equipo</text><text class="w" x="52.5" y="31.3" font-size="7" text-anchor="middle">Método</text><text class="w" x="20.5" y="114.3" font-size="7" text-anchor="middle">Medio</text><text class="w" x="52.5" y="114.3" font-size="7" text-anchor="middle">Pers.</text></symbol>
+<symbol id="img-biblioteca" viewBox="0 0 120 140"><rect class="k" x="8" y="8" width="104" height="124" rx="5"/><rect class="t" x="14" y="14" width="92" height="32" rx="1"/><rect class="t" x="14" y="52" width="92" height="34" rx="1"/><rect class="t" x="14" y="92" width="92" height="34" rx="1"/><rect class="r" x="18" y="20" width="9" height="26" rx="1"/><rect class="m" x="28" y="18" width="8" height="28" rx="1"/><rect class="a" x="37" y="22" width="10" height="24" rx="1"/><rect class="b" x="48" y="18" width="7" height="28" rx="1"/><rect class="g" x="74" y="18" width="9" height="28" rx="1"/><rect class="r" x="84" y="22" width="8" height="24" rx="1"/><rect class="m" x="93" y="20" width="9" height="26" rx="1"/><rect class="a" x="18" y="58" width="10" height="28" rx="1"/><rect class="b" x="29" y="60" width="8" height="26" rx="1"/><rect class="m" x="60" y="56" width="9" height="30" rx="1"/><rect class="r" x="70" y="60" width="10" height="26" rx="1"/><rect class="g" x="81" y="58" width="8" height="28" rx="1"/><rect class="a" x="90" y="56" width="10" height="30" rx="1"/><rect class="g" x="18" y="98" width="8" height="28" rx="1"/><rect class="r" x="27" y="96" width="10" height="30" rx="1"/><rect class="m" x="38" y="100" width="8" height="26" rx="1"/><rect class="b" x="70" y="98" width="9" height="28" rx="1"/><rect class="a" x="80" y="96" width="8" height="30" rx="1"/><rect class="m" x="89" y="100" width="11" height="26" rx="1"/><g transform="rotate(-14 62 46)"><rect class="g" x="59" y="20" width="8" height="26" rx="1"/></g><g transform="rotate(12 44 86)"><rect class="g" x="42" y="58" width="8" height="28" rx="1"/></g><path class="w" d="M50 126v-14h14v14Z"/><text class="k" x="57" y="122" font-size="9" text-anchor="middle">§</text></symbol>
+<symbol id="img-control" viewBox="0 0 120 140"><rect class="w sk" x="8" y="16" width="104" height="108" rx="5"/><path class="sr s2" d="M16 34H104M16 106H104" stroke-dasharray="6 4"/><path class="sg s2" d="M16 70H104"/><path class="sk s2" d="M18 74L30 60L42 80L54 64L66 86L78 58L88 25L100 66"/><circle class="m" cx="18" cy="74" r="3.6"/><circle class="m" cx="30" cy="60" r="3.6"/><circle class="m" cx="42" cy="80" r="3.6"/><circle class="m" cx="54" cy="64" r="3.6"/><circle class="m" cx="66" cy="86" r="3.6"/><circle class="m" cx="78" cy="58" r="3.6"/><circle class="m" cx="100" cy="66" r="3.6"/><circle class="r" cx="88" cy="25" r="5.5"/><text class="rt" x="24" y="30" font-size="8.5" text-anchor="middle">LCS</text><text class="rt" x="24" y="118" font-size="8.5" text-anchor="middle">LCI</text></symbol>
+<symbol id="img-evaluacion" viewBox="0 0 120 140"><path class="w sk" d="M16 15q0-3 3-3H80L94 26V121q0 3-3 3H19q-3 0-3-3Z"/><path class="sk" d="M80 12V26H94"/><circle class="m" cx="34" cy="34" r="11"/><text class="w" x="34" y="40" font-size="16" text-anchor="middle">?</text><rect class="n" x="50" y="28" width="30" height="3" rx="1.5"/><rect class="n" x="50" y="36" width="24.0" height="3" rx="1.5"/><circle class="w sk s2" cx="30" cy="60" r="5"/><rect class="n" x="41" y="58" width="40" height="4" rx="2"/><circle class="w sk s2" cx="30" cy="76" r="5"/><rect class="n" x="41" y="74" width="34" height="4" rx="2"/><circle class="w sk s2" cx="30" cy="92" r="5"/><rect class="n" x="41" y="90" width="42" height="4" rx="2"/><circle class="w sk s2" cx="30" cy="108" r="5"/><rect class="n" x="41" y="106" width="30" height="4" rx="2"/><circle class="g" cx="30" cy="76" r="2.8"/><g transform="translate(74 110) rotate(38) scale(1.05)"><path class="skin" d="M0 0l-4-9h8Z"/><path class="k" d="M0 0l-1.6-3.6h3.2Z"/><rect class="a" x="-4" y="-34" width="8" height="25" rx="0"/><rect class="r" x="-4" y="-39" width="8" height="6" rx="1.5"/></g></symbol>
+<symbol id="img-versiones" viewBox="0 0 120 140"><path class="w sk" d="M8 15q0-3 3-3H34L42 20V53q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M34 12V20H42"/><rect class="n2" x="13" y="28" width="24" height="14" rx="3"/><text class="w" x="25.0" y="38.6" font-size="10" text-anchor="middle">v1</text><path class="w sk" d="M43 15q0-3 3-3H69L77 20V53q0 3-3 3H46q-3 0-3-3Z"/><path class="sk" d="M69 12V20H77"/><rect class="m" x="48" y="28" width="24" height="14" rx="3"/><text class="w" x="60.0" y="38.6" font-size="10" text-anchor="middle">v2</text><path class="w sk" d="M78 15q0-3 3-3H104L112 20V53q0 3-3 3H81q-3 0-3-3Z"/><path class="sk" d="M104 12V20H112"/><rect class="g" x="83" y="28" width="24" height="14" rx="3"/><text class="w" x="95.0" y="38.6" font-size="10" text-anchor="middle">v3</text><rect class="w sg" x="12" y="76" width="80" height="48" rx="3"/><path class="g" d="M12 79q0-3 3-3h74q3 0 3 3v9.0h-80Z"/><path class="sg s1" d="M12 88.0h80"/><path class="sg s1" d="M12 100.0h80"/><path class="sg s1" d="M12 112.0h80"/><path class="sg s1" d="M32.0 76v48"/><path class="sg s1" d="M52.0 76v48"/><path class="sg s1" d="M72.0 76v48"/><text class="w" x="25" y="85.5" font-size="7.5" text-anchor="middle">Año</text><text class="w" x="52" y="85.5" font-size="7.5" text-anchor="middle">Nombre</text><path class="sk s6" d="M99.2 99.2l13.6 13.6"/><circle class="glass sk s3" cx="88" cy="88" r="16"/><text class="k" x="88" y="92" font-size="11" text-anchor="middle">v3</text></symbol>
+<symbol id="img-competencias" viewBox="0 0 120 140"><path class="k" d="M60 10L86 21L60 32L34 21Z"/><path class="sk" d="M46 27v9q14 8 28 0v-9M84 22v13"/><rect class="w sk" x="12" y="46" width="96" height="82" rx="4"/><path class="sk s1" d="M36 46v82M60 46v82M84 46v82M12 68h96M12 88h96M12 108h96"/><text class="k" x="48" y="61" font-size="11" text-anchor="middle">A</text><text class="k" x="72" y="61" font-size="11" text-anchor="middle">B</text><text class="k" x="96" y="61" font-size="11" text-anchor="middle">C</text><g transform="translate(24 82) scale(0.6)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="m" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><g transform="translate(24 102) scale(0.6)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="a" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><g transform="translate(24 122) scale(0.6)"><circle class="skin" cx="0" cy="-13" r="6.5"/><path class="k" d="M-11 7V3q0-8 11-8T11 3V7Z"/></g><circle class="g" cx="48" cy="78" r="6"/><path class="sw" d="M45.3 78l1.98 2.2800000000000002l3.5999999999999996-4.199999999999999"/><circle class="g" cx="72" cy="78" r="6"/><path class="sw" d="M69.3 78l1.98 2.2800000000000002l3.5999999999999996-4.199999999999999"/><circle class="g" cx="48" cy="98" r="6"/><path class="sw" d="M45.3 98l1.98 2.2800000000000002l3.5999999999999996-4.199999999999999"/><circle class="r" cx="96" cy="98" r="6"/><path class="sw" d="M93.9 95.9l4.199999999999999 4.199999999999999m0-4.199999999999999l-4.199999999999999 4.199999999999999"/><circle class="g" cx="72" cy="118" r="6"/><path class="sw" d="M69.3 118l1.98 2.2800000000000002l3.5999999999999996-4.199999999999999"/><circle class="g" cx="96" cy="118" r="6"/><path class="sw" d="M93.3 118l1.98 2.2800000000000002l3.5999999999999996-4.199999999999999"/><circle class="t" cx="96" cy="78" r="6"/><circle class="t" cx="72" cy="98" r="6"/><circle class="t" cx="48" cy="118" r="6"/></symbol>
+<symbol id="img-renombrar" viewBox="0 0 120 140"><path class="w sk" d="M8 13q0-3 3-3H29L36 17V39q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M29 10V17H36"/><path class="sa s3" d="M42 26h14m-5-5l5 5l-5 5"/><path class="w sk" d="M64 13q0-3 3-3H85L92 17V39q0 3-3 3H67q-3 0-3-3Z"/><path class="sk" d="M85 10V17H92"/><text class="gr" x="22" y="32" font-size="8.5" text-anchor="middle">x7f</text><text class="k" x="78" y="32" font-size="9" text-anchor="middle">01</text><path class="w sk" d="M8 53q0-3 3-3H29L36 57V79q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M29 50V57H36"/><path class="sa s3" d="M42 66h14m-5-5l5 5l-5 5"/><path class="w sk" d="M64 53q0-3 3-3H85L92 57V79q0 3-3 3H67q-3 0-3-3Z"/><path class="sk" d="M85 50V57H92"/><text class="gr" x="22" y="72" font-size="8.5" text-anchor="middle">img</text><text class="k" x="78" y="72" font-size="9" text-anchor="middle">02</text><path class="w sk" d="M8 93q0-3 3-3H29L36 97V119q0 3-3 3H11q-3 0-3-3Z"/><path class="sk" d="M29 90V97H36"/><path class="sa s3" d="M42 106h14m-5-5l5 5l-5 5"/><path class="w sk" d="M64 93q0-3 3-3H85L92 97V119q0 3-3 3H67q-3 0-3-3Z"/><path class="sk" d="M85 90V97H92"/><text class="gr" x="22" y="112" font-size="8.5" text-anchor="middle">zz9</text><text class="k" x="78" y="112" font-size="9" text-anchor="middle">03</text><g transform="translate(94 120) rotate(18) scale(1.5)"><path class="skin" d="M0 0l-4-9h8Z"/><path class="k" d="M0 0l-1.6-3.6h3.2Z"/><rect class="a" x="-4" y="-34" width="8" height="25" rx="0"/><rect class="r" x="-4" y="-39" width="8" height="6" rx="1.5"/></g></symbol>
+<symbol id="img-formatos" viewBox="0 0 120 140"><rect class="b" x="8" y="14" width="30" height="26" rx="3"/><text class="w" x="23.0" y="32.76" font-size="16" text-anchor="middle">W</text><rect class="a" x="45" y="14" width="30" height="26" rx="3"/><text class="w" x="60.0" y="30.96" font-size="11" text-anchor="middle">JPG</text><rect class="m" x="82" y="14" width="30" height="26" rx="3"/><text class="w" x="97.0" y="30.6" font-size="10" text-anchor="middle">HEIC</text><path class="sk s4" d="M42 66a20 20 0 0 1 35-8m1-9v10h-10M78 74a20 20 0 0 1-35 8m-1 9v-10h10"/><path class="w sk" d="M18 99q0-3 3-3H48L56 104V131q0 3-3 3H21q-3 0-3-3Z"/><path class="sk" d="M48 96V104H56"/><rect class="r" x="23" y="108" width="28" height="15" rx="3"/><text class="w" x="37.0" y="119.1" font-size="10" text-anchor="middle">PDF</text><rect class="w sk" x="66" y="98" width="44" height="34" rx="3"/><rect class="sky" x="70" y="102" width="36" height="26" rx="1"/><circle class="a" cx="98" cy="109" r="4"/><path class="g" d="M70 128l12.6-14.3l9.0 8.5l5.4-4.1l9.0 9.9Z"/></symbol>
+<symbol id="img-pdftodo" viewBox="0 0 120 140"><path class="w sk" d="M36 41q0-3 3-3H76L84 46V97q0 3-3 3H39q-3 0-3-3Z"/><path class="sk" d="M76 38V46H84"/><rect class="r" x="47.0" y="63.0" width="26" height="14" rx="3"/><text class="w" x="60.0" y="73.42" font-size="9.5" text-anchor="middle">PDF</text><g transform="translate(22 26)"><circle class="m" cx="0" cy="0" r="15"/><path class="sw" d="M-7 1a7 7 0 1 1 3 6m-6-9l3 4l5-2"/></g><g transform="translate(98 26)"><circle class="a" cx="0" cy="0" r="15"/><text class="w" x="0" y="5" font-size="11" text-anchor="middle">123</text></g><g transform="translate(22 114)"><circle class="r" cx="0" cy="0" r="15"/><path class="sw" d="M-6-7L5 5M6-7L-5 5"/><circle class="sw s2" cx="-6" cy="6" r="2.5"/><circle class="sw s2" cx="6" cy="6" r="2.5"/></g><g transform="translate(98 114)"><circle class="g" cx="0" cy="0" r="15"/><path class="sw s2" d="M0-10v7m-3-3l3 3l3-3M0 10v-7m-3 3l3-3l3 3M-8 0h16"/></g></symbol>
+<symbol id="img-tachar" viewBox="0 0 120 140"><path class="w sk" d="M16 15q0-3 3-3H80L94 26V121q0 3-3 3H19q-3 0-3-3Z"/><path class="sk" d="M80 12V26H94"/><rect class="n" x="26" y="26" width="44" height="3" rx="1.5"/><rect class="n" x="26" y="38" width="24" height="5" rx="2"/><rect class="ink" x="53" y="35" width="33" height="11" rx="1"/><rect class="n" x="26" y="54" width="56" height="3" rx="1.5"/><rect class="n" x="26" y="63" width="44.8" height="3" rx="1.5"/><rect class="ink" x="26" y="72" width="46" height="11" rx="1"/><rect class="n" x="26" y="90" width="20" height="5" rx="2"/><rect class="ink" x="49" y="87" width="35" height="11" rx="1"/><rect class="n" x="26" y="106" width="40" height="3" rx="1.5"/><g transform="translate(84 98) rotate(-42)"><path class="ink" d="M-4-6L0 0h6l2-6Z"/><rect class="n2" x="-7" y="-16" width="17" height="11" rx="2"/><rect class="k" x="-8" y="-46" width="19" height="31" rx="3"/></g></symbol>
+<symbol id="img-unirexcel" viewBox="0 0 120 140"><rect class="w sg" x="6" y="14" width="34" height="32" rx="3"/><path class="g" d="M6 17q0-3 3-3h28q3 0 3 3v5.0h-34Z"/><path class="sg s1" d="M6 22.0h34"/><path class="sg s1" d="M6 30.0h34"/><path class="sg s1" d="M6 38.0h34"/><path class="sg s1" d="M23.0 14v32"/><rect class="w sg" x="43" y="8" width="34" height="32" rx="3"/><path class="g" d="M43 11q0-3 3-3h28q3 0 3 3v5.0h-34Z"/><path class="sg s1" d="M43 16.0h34"/><path class="sg s1" d="M43 24.0h34"/><path class="sg s1" d="M43 32.0h34"/><path class="sg s1" d="M60.0 8v32"/><rect class="w sg" x="80" y="14" width="34" height="32" rx="3"/><path class="g" d="M80 17q0-3 3-3h28q3 0 3 3v5.0h-34Z"/><path class="sg s1" d="M80 22.0h34"/><path class="sg s1" d="M80 30.0h34"/><path class="sg s1" d="M80 38.0h34"/><path class="sg s1" d="M97.0 14v32"/><path class="sa s3" d="M23 52L44 68M97 52L76 68M60 46V66"/><rect class="w sg" x="18" y="76" width="84" height="54" rx="3"/><path class="g" d="M18 79q0-3 3-3h78q3 0 3 3v6.0h-84Z"/><path class="sg s1" d="M18 85.0h84"/><path class="sg s1" d="M18 94.0h84"/><path class="sg s1" d="M18 103.0h84"/><path class="sg s1" d="M18 112.0h84"/><path class="sg s1" d="M18 121.0h84"/><path class="sg s1" d="M39.0 76v54"/><path class="sg s1" d="M60.0 76v54"/><path class="sg s1" d="M81.0 76v54"/></symbol>
+<symbol id="img-enlace" viewBox="0 0 120 140"><rect class="g" x="12" y="12" width="78" height="40" rx="7"/><path class="g" d="M19 49l-3 10l13-8Z"/><path class="sw s3" d="M40 36a8 8 0 0 1 0-11l5-4a8 8 0 0 1 11 11l-2 2M60 28a8 8 0 0 1 0 11l-5 4a8 8 0 0 1-11-11l2-2" transform="translate(1 -1)"/><rect class="w sk" x="44" y="66" width="64" height="64" rx="5"/><rect class="k" x="50" y="72" width="17" height="17" rx="2"/><rect class="w" x="53" y="75" width="11" height="11" rx="1"/><rect class="k" x="56" y="78" width="5" height="5" rx="0"/><rect class="k" x="85" y="72" width="17" height="17" rx="2"/><rect class="w" x="88" y="75" width="11" height="11" rx="1"/><rect class="k" x="91" y="78" width="5" height="5" rx="0"/><rect class="k" x="50" y="107" width="17" height="17" rx="2"/><rect class="w" x="53" y="110" width="11" height="11" rx="1"/><rect class="k" x="56" y="113" width="5" height="5" rx="0"/><rect class="k" x="72" y="73" width="5" height="5" rx="0"/><rect class="k" x="77" y="78" width="5" height="5" rx="0"/><rect class="k" x="72" y="84" width="5" height="5" rx="0"/><rect class="k" x="52" y="94" width="5" height="5" rx="0"/><rect class="k" x="62" y="94" width="5" height="5" rx="0"/><rect class="k" x="72" y="94" width="5" height="5" rx="0"/><rect class="k" x="82" y="94" width="5" height="5" rx="0"/><rect class="k" x="92" y="99" width="5" height="5" rx="0"/><rect class="k" x="97" y="94" width="5" height="5" rx="0"/><rect class="k" x="72" y="104" width="5" height="5" rx="0"/><rect class="k" x="77" y="109" width="5" height="5" rx="0"/><rect class="k" x="72" y="119" width="5" height="5" rx="0"/><rect class="k" x="82" y="119" width="5" height="5" rx="0"/><rect class="k" x="87" y="109" width="5" height="5" rx="0"/><rect class="k" x="97" y="109" width="5" height="5" rx="0"/><rect class="k" x="92" y="114" width="5" height="5" rx="0"/><rect class="k" x="97" y="119" width="5" height="5" rx="0"/><path class="sa s3" d="M26 62v32q0 6 6 6h6m-4-4l4 4l-4 4"/></symbol>
+<symbol id="img-recibo" viewBox="0 0 120 140"><path class="w sk" d="M18 12H82V120l-8-6l-8 6l-8-6l-8 6l-8-6l-8 6l-8-6l-8 6Z"/><text class="k" x="50" y="28" font-size="10" text-anchor="middle">RECIBO</text><text class="gr" x="26" y="42" font-size="8" text-anchor="start">NIT</text><rect class="n" x="52" y="37" width="22" height="4" rx="2"/><text class="gr" x="26" y="54" font-size="8" text-anchor="start">Fecha</text><rect class="n" x="52" y="49" width="18" height="4" rx="2"/><text class="gr" x="26" y="66" font-size="8" text-anchor="start">IVA</text><rect class="n" x="52" y="61" width="14" height="4" rx="2"/><text class="gr" x="26" y="78" font-size="8" text-anchor="start">Valor</text><rect class="g" x="52" y="73" width="22" height="4" rx="2"/><path class="sk s1" d="M26 86H74" stroke-dasharray="3 3"/><text class="g" x="40" y="102" font-size="14" text-anchor="middle">$</text><path class="sk s6" d="M94.6 100.6l15.299999999999999 15.299999999999999"/><circle class="glass sk s3" cx="82" cy="88" r="18"/><text class="k" x="82" y="93" font-size="12" text-anchor="middle">IVA</text></symbol>
+</svg>
+
+<script src="menu.js"></script>
+<script>
+  // Alto real de la barra de categorías, para que los títulos no queden tapados al saltar a una sección
+  (function () {
+    var nav = document.querySelector('.sv-nav');
+    function medir() {
+      var fija = getComputedStyle(nav).position === 'sticky';
+      document.documentElement.style.setProperty('--alto-nav', (fija ? nav.offsetHeight : 0) + 'px');
+    }
+    window.addEventListener('resize', medir);
+    medir();
+  })();
+</script>
+<script>
+  fetch('/end-info.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('end-info').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading the menu:', error));
+</script>
+</body>
+</html>
