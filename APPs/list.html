@@ -739,7 +739,7 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
   })();
 </script>
 <script>
-  fetch('/end-info.html')
+  fetch('end-info.html')
     .then(response => response.text())
     .then(data => {
       document.getElementById('end-info').innerHTML = data;
