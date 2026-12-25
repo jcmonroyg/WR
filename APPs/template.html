@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="menu.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#dfe3e8; color:#1d2430;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+
+  /* ===== Dos columnas: ENTRADAS (izq) y SALIDAS (der) ===== */
+  .tablero{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px;
+    height:calc(100vh - var(--alto-menu, 62px)); min-height:560px;
+  }
+  .columna{
+    display:flex; flex-direction:column; gap:12px; min-height:0;
+    border-radius:16px; padding:12px;
+  }
+  .col-titulo{
+    display:flex; align-items:center; gap:12px; padding:4px 6px 2px;
+  }
+  .col-titulo .chip{
+    font-size:12px; font-weight:800; letter-spacing:.14em; padding:5px 12px; border-radius:999px;
+  }
+  .col-titulo h1{font-size:20px; margin:0; font-weight:800; letter-spacing:.02em}
+  .col-titulo p{margin:0; font-size:12px; opacity:.7}
+  .col-titulo .flecha{margin-left:auto; font-size:22px; opacity:.5}
+
+  .panel{
+    flex:1; display:flex; flex-direction:column; min-height:0; overflow:hidden;
+    border-radius:12px; border:1px solid var(--borde);
+    background:var(--panel); color:var(--texto);
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:10px 14px; border-bottom:1px solid var(--borde);
+  }
+  .panel-head h2{font-size:15px; margin:0}
+  .panel-body{padding:12px 14px; overflow:auto; flex:1; min-height:0}
+
+  .desc{
+    background:var(--desc-bg); border-left:4px solid var(--acento);
+    border-radius:6px; padding:8px 10px; margin-bottom:12px;
+    font-size:13px; color:var(--desc-tx); line-height:1.45;
+  }
+
+  button{
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid var(--acento); background:var(--acento); color:var(--sobre-acento);
+    border-radius:8px; padding:6px 12px;
+  }
+  button:hover{filter:brightness(1.1)}
+  button.sec{background:transparent; color:var(--acento)}
+
+  .lista{list-style:none; padding:0; margin:10px 0 0}
+  .lista li{
+    display:flex; justify-content:space-between; gap:8px; align-items:center;
+    padding:7px 8px; border-bottom:1px solid var(--borde); font-size:13px;
+  }
+  .lista li:last-child{border-bottom:0}
+  .lista .size{opacity:.6; white-space:nowrap}
+  .lista a{color:var(--enlace); text-decoration:none; word-break:break-all}
+  .lista a:hover{text-decoration:underline}
+  .x{background:none; border:0; color:#ff6b6b; padding:0 4px; font-size:16px}
+  .estado{font-size:12px; opacity:.65; margin-top:8px}
+  .vacio{opacity:.6; font-size:13px; font-style:italic}
+
+  /* ===== Tema NEGRO: ENTRADAS ===== */
+  .entradas{
+    background:#000;
+    --panel:#141518; --texto:#ececef; --borde:#2a2c31;
+    --acento:#f2f2f2; --sobre-acento:#000; --enlace:#fff;
+    --desc-bg:#1d1f23; --desc-tx:#c4c6cc;
+    color:#fff;
+  }
+  .entradas .chip{background:#fff; color:#000}
+
+  .drop{
+    display:block; border:2px dashed #3a3d44; border-radius:10px; padding:18px; text-align:center;
+    color:#9a9ca3; cursor:pointer; transition:.15s;
+  }
+  .drop.over{border-color:#fff; background:#1d1f23; color:#fff}
+  .drop input{display:none}
+
+  .params{display:grid; grid-template-columns:1fr 1fr; gap:10px 14px}
+  .params label{display:flex; flex-direction:column; gap:4px; font-size:12px; color:#9a9ca3}
+  .params input{
+    font:inherit; font-size:13px; color:#fff; background:#0b0c0e;
+    padding:7px 9px; border:1px solid #30333a; border-radius:6px; color-scheme:dark;
+  }
+  .params input::placeholder{color:#5c5f67}
+  .params input:focus{outline:none; border-color:#fff}
+
+  /* ===== Tema VERDE: SALIDAS ===== */
+  .salidas{
+    background:#016946;
+    --panel:#0b3d2c; --texto:#e6fbf1; --borde:#175c43;
+    --acento:#3ecf8e; --sobre-acento:#05261a; --enlace:#7ff0bd;
+    --desc-bg:#0f4a35; --desc-tx:#bfeed8;
+    color:#fff;
+  }
+  .salidas .chip{background:#3ecf8e; color:#05261a}
+
+  /* ===== Pie de página ===== */
+  #end-info{margin-top:0}
+
+  @media (max-width:860px){
+    .tablero{grid-template-columns:1fr; height:auto}
+    .panel{min-height:300px}
+    .params{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div id="nav-menu"></div>
+
+<main class="tablero">
+
+  <!-- ================= ENTRADAS (INPUTS) ================= -->
+  <div class="columna entradas">
+    <div class="col-titulo">
+      <span class="chip">INPUTS</span>
+      <div>
+        <h1>Entradas</h1>
+        <p>Lo que usted le entrega al proceso</p>
+      </div>
+      <span class="flecha">➜</span>
+    </div>
+
+    <!-- Subir archivos -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. Subir archivos</h2>
+        <button class="sec" id="limpiar">Limpiar</button>
+      </div>
+      <div class="panel-body">
+        <div class="desc">
+          Arrastre aquí los archivos que el script debe procesar, o haga clic en el recuadro para
+          buscarlos en su computador. Los archivos seleccionados aparecen en la lista de abajo y
+          puede quitar cualquiera con la ✕.
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="archivos" multiple>
+          <strong>Arrastre los archivos aquí</strong><br>o haga clic para seleccionarlos
+        </label>
+        <ul class="lista" id="listaSubidos"></ul>
+      </div>
+    </section>
+
+    <!-- Parámetros -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Parámetros</h2>
+        <button class="sec" id="borrarParams">Borrar todo</button>
+      </div>
+      <div class="panel-body">
+        <div class="desc">
+          Escriba los datos que necesita el proceso. Cada casilla es un parámetro distinto; puede
+          dejar vacías las que no apliquen.
+        </div>
+        <form class="params" id="params" onsubmit="return false">
+          <label>Nombre del cliente <input name="cliente" placeholder="Ej: GEOTEC"></label>
+          <label>Número de informe <input name="informe" placeholder="Ej: 260768"></label>
+          <label>Código de muestra <input name="muestra" placeholder="Ej: 256266ASB"></label>
+          <label>Fecha de muestreo <input name="fecha" type="date"></label>
+          <label>Parámetro analizado <input name="parametro" placeholder="Ej: Hierro total"></label>
+          <label>Método <input name="metodo" placeholder="Ej: SM 3111 B"></label>
+          <label>Unidad <input name="unidad" placeholder="Ej: mg/L"></label>
+          <label>Límite de detección <input name="limite" placeholder="Ej: 0.05"></label>
+          <label>Analista <input name="analista" placeholder="Nombre"></label>
+          <label>Observaciones <input name="observaciones" placeholder="Opcional"></label>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= SALIDAS (OUTPUTS) ================= -->
+  <div class="columna salidas">
+    <div class="col-titulo">
+      <span class="chip">OUTPUTS</span>
+      <div>
+        <h1>Salidas</h1>
+        <p>Lo que el proceso le devuelve</p>
+      </div>
+    </div>
+
+    <!-- Archivos en RESULTADOS -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3. Archivos en RESULTADOS</h2>
+        <button id="recargar">⟳ Recargar</button>
+      </div>
+      <div class="panel-body">
+        <div class="desc">
+          Aquí se muestran todos los archivos de la carpeta <b>RESULTADOS</b>, que está junto a esta
+          página. Haga clic en un archivo para abrirlo. Presione <b>Recargar</b> para ver los archivos
+          nuevos después de ejecutar un script.
+        </div>
+        <ul class="lista" id="listaResultados"></ul>
+        <div class="estado" id="estadoResultados"></div>
+      </div>
+    </section>
+
+    <!-- Libre -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>4. Sección libre</h2>
+      </div>
+      <div class="panel-body">
+        <div class="desc">
+          Esta sección está reservada para uso futuro, por ejemplo para mostrar el mensaje del
+          script al terminar o una vista previa del resultado.
+        </div>
+        <p class="vacio">Sin contenido por ahora.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div id="end-info"></div>
+
+<script src="menu.js"></script>
+<script>
+  fetch('/end-info.html')
+    .then(response => response.text())
+    .then(data => { document.getElementById('end-info').innerHTML = data; })
+    .catch(error => console.error('Error loading the footer:', error));
+</script>
+
+<script>
+/* ---------- 1. Subir archivos ---------- */
+const drop = document.getElementById('drop');
+const inputArchivos = document.getElementById('archivos');
+const listaSubidos = document.getElementById('listaSubidos');
+let subidos = [];   // archivos elegidos (quedan listos para enviarlos al servidor)
+
+function tamano(b){
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+  return (b/1048576).toFixed(1) + ' MB';
+}
+function pintarSubidos(){
+  listaSubidos.innerHTML = '';
+  if (!subidos.length){
+    listaSubidos.innerHTML = '<li class="vacio">No hay archivos seleccionados.</li>';
+    return;
+  }
+  subidos.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span></span><span class="size">${tamano(f.size)}
+      <button class="x" title="Quitar">✕</button></span>`;
+    li.firstChild.textContent = f.name;
+    li.querySelector('.x').onclick = () => { subidos.splice(i,1); pintarSubidos(); };
+    listaSubidos.appendChild(li);
+  });
+}
+function agregar(files){
+  for (const f of files){
+    if (!subidos.some(s => s.name === f.name && s.size === f.size)) subidos.push(f);
+  }
+  pintarSubidos();
+}
+inputArchivos.addEventListener('change', e => { agregar(e.target.files); inputArchivos.value=''; });
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => agregar(e.dataTransfer.files));
+document.getElementById('limpiar').onclick = () => { subidos = []; pintarSubidos(); };
+pintarSubidos();
+
+/* ---------- 3. Archivos en RESULTADOS ---------- */
+/* server.py devuelve el listado de una carpeta como HTML; aquí se lee y se muestran los enlaces. */
+const CARPETA = 'RESULTADOS/';
+const listaRes = document.getElementById('listaResultados');
+const estadoRes = document.getElementById('estadoResultados');
+
+async function cargarResultados(){
+  estadoRes.textContent = 'Cargando...';
+  try {
+    const r = await fetch(CARPETA, {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const nombres = [...doc.querySelectorAll('a')]
+      .map(a => a.getAttribute('href'))
+      .filter(h => h && !h.startsWith('?') && !h.startsWith('/') && !h.startsWith('..'));
+    listaRes.innerHTML = '';
+    if (!nombres.length) listaRes.innerHTML = '<li class="vacio">La carpeta está vacía.</li>';
+    nombres.forEach(h => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = CARPETA + h;
+      a.target = '_blank';
+      a.textContent = decodeURIComponent(h) + (h.endsWith('/') ? ' (carpeta)' : '');
+      li.appendChild(a);
+      listaRes.appendChild(li);
+    });
+    estadoRes.textContent = `${nombres.length} archivo(s) · actualizado ${new Date().toLocaleTimeString()}`;
+  } catch (e) {
+    listaRes.innerHTML = '';
+    estadoRes.textContent = 'No se pudo leer la carpeta RESULTADOS. Abra esta página desde server.py (http://localhost:8000/template.html).';
+  }
+}
+document.getElementById('recargar').onclick = cargarResultados;
+cargarResultados();
+
+/* ---------- 2. Parámetros ---------- */
+document.getElementById('borrarParams').onclick = () => document.getElementById('params').reset();
+/* Para leerlos después:  Object.fromEntries(new FormData(document.getElementById('params'))) */
+</script>
+</body>
+</html>
