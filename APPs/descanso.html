@@ -218,7 +218,7 @@
 
 <script src="menu.js"></script>
 <script>
-  fetch('/end-info.html')
+  fetch('end-info.html')
     .then(response => response.text())
     .then(data => { document.getElementById('end-info').innerHTML = data; })
     .catch(error => console.error('Error loading the footer:', error));
