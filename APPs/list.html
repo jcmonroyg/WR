@@ -84,6 +84,24 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
 @media (max-width:1500px) { .aprende { max-width:1240px; } }
 @media (max-width:1150px) { .ap-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 @media (max-width:760px) { .ap-grid { grid-template-columns:1fr; } .aprende { padding-left:16px; padding-right:16px; } }
+
+/* ===== Herramientas funcionales =====
+   PARA ACTIVAR UNA CAJA: agrega la palabra  funciona  a su clase:
+     <a class="ap-comp" href="...">            -> gris, no abre nada
+     <a class="ap-comp funciona" href="...">   -> a todo color, abre su enlace
+   Con el interruptor apagado, todas se ven a color. */
+body:has(#solo-func:checked) .ap-grid .ap-comp:not(.funciona) { filter:grayscale(1); opacity:.42; box-shadow:none; cursor:not-allowed; }
+body:has(#solo-func:checked) .ap-grid .ap-comp:not(.funciona) :is(.ap-comp-img, .ap-comp-btn) { transform:none; }
+.ap-grid .ap-comp { transition:filter .25s, opacity .25s; }
+
+.sv-switch { display:inline-flex; align-items:center; gap:9px; margin-right:10px; padding-right:18px; border-right:1px solid var(--linea); cursor:pointer;
+  font-size:.86rem; font-weight:700; color:var(--tinta); }
+.sv-switch input { appearance:none; -webkit-appearance:none; position:relative; flex:none; width:42px; height:24px; margin:0; border-radius:999px; background:#8b96a1; cursor:pointer; transition:background .2s; }
+.sv-switch input::before { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.35); transition:transform .2s; }
+.sv-switch input:checked { background:#1F6B4F; }
+.sv-switch input:checked::before { transform:translateX(18px); }
+.sv-switch input:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
+@media (max-width:600px) { .sv-switch { flex-basis:100%; margin:0; padding:0; border:0; } }
 </style>
 </head>
 <body class="sv tema-digital">
@@ -92,7 +110,10 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
 
 <header class='sv-hero' style="background-image:url('py.webp')"><div class='sv-hero-in'><span class='sv-eyebrow'> Innova | Cuestiona | Siempre podremos hacerlo mejor </span><h1>Apps & Utilidades</h1><p class='sv-lead'> Herramientas programadas para diferentes procesos de la organización. Mejora y simplifica tu vida: ¡Solicita las herramientas que necesitas!. Contacto: imple.software@labwr.com </p><ul class='sv-hero-tags'><li>Gestión documental</li><li>Quimiometría </li><li>Estadística</li><li>Gráficas</li> <li>Reportes</li> <li>Manipulación de imágenes</li>   </ul></div></header>
 
-<nav class='sv-nav' aria-label='En esta página'><div class='sv-nav-in'><span class='sv-nav-lbl'>Categorias</span>
+<nav class='sv-nav' aria-label='En esta página'><div class='sv-nav-in'>
+  <!-- Interruptor: "checked" = encendido al abrir la página -->
+  <label class='sv-switch'><input type='checkbox' role='switch' id='solo-func' autocomplete='off' checked>Visualizar Herramientas funcionales</label>
+  <span class='sv-nav-lbl'>Categorias</span>
   <a href='#laboratorio'>Laboratorio</a>
   <a href='#reportes'>Área de Reportes</a>
   <a href='#administrativas'>Utilidades administrativas</a>
@@ -108,6 +129,7 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
 
 
 
+<!-- PARA ACTIVAR UNA CAJA: cambia  class="ap-comp"  por  class="ap-comp funciona"  y pon su página en href -->
 <section class="ap-cat" id="laboratorio">
   <h2 class="ap-cat-t">Laboratorio</h2>
   <div class="ap-grid">
@@ -470,7 +492,7 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
   <h2 class="ap-cat-t">Comercial</h2>
   <div class="ap-grid">
 
-    <a class="ap-comp" href="template.html">
+    <a class="ap-comp funciona" href="COM_LISTADO_IDEAM/Laboratorios%20acreditados.html">
       <div class="ap-comp-img"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#img-ideam"/></svg></div>
       <div class="ap-comp-txt">
         <p class="ap-comp-t">Acreditaciones <span>IDEAM</span></p>
@@ -727,6 +749,24 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
 
 <script src="menu.js"></script>
 <script>
+  // Con el interruptor encendido, las cajas grises (sin la clase "funciona") no abren su enlace
+  (function () {
+    var sw = document.getElementById('solo-func');
+    function bloquear(e) {
+      if (sw.checked && e.target.closest('.ap-grid .ap-comp:not(.funciona)')) e.preventDefault();
+    }
+    document.addEventListener('click', bloquear);
+    document.addEventListener('auxclick', bloquear);
+    function avisar() {
+      document.querySelectorAll('.ap-grid .ap-comp:not(.funciona)').forEach(function (a) {
+        if (sw.checked) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
+      });
+    }
+    sw.addEventListener('change', avisar);
+    avisar();
+  })();
+</script>
+<script>
   // Alto real de la barra de categorías, para que los títulos no queden tapados al saltar a una sección
   (function () {
     var nav = document.querySelector('.sv-nav');
@@ -739,7 +779,7 @@ symbol text { font-family:Arial, Helvetica, sans-serif; font-weight:700; }
   })();
 </script>
 <script>
-  fetch('end-info.html')
+  fetch('/end-info.html')
     .then(response => response.text())
     .then(data => {
       document.getElementById('end-info').innerHTML = data;
